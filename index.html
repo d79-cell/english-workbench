@@ -167,7 +167,8 @@ function render(){
     }
     // 有配套绘本的任务，加下载按钮（不管任务类型）
     if(t.book){
-      body+=`<a class="link booklink" href="${t.book.file.split('/').map(encodeURIComponent).join('/')}" download>📖 下载今日绘本：${t.book.name}（PDF，可打印）</a>`;
+      const mins=t.book.minutes?'约'+t.book.minutes+'分钟 · ':'';
+      body+=`<a class="link booklink" href="${t.book.file.split('/').map(encodeURIComponent).join('/')}" download>📖 下载今日绘本：${t.book.name}<br><span style="font-weight:400;font-size:12px">${mins}PDF，可打印</span></a>`;
     }
 
     card.innerHTML=`
