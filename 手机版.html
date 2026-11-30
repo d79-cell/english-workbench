@@ -238,7 +238,8 @@ function render(){
       body='<div class="plain">'+(t.detail||'')+'</div>';
     }
     if(t.book){
-      body+=`<a class="link booklink" href="${enc(t.book.file)}" download>📖 下载今日绘本：${t.book.name}（可打印）</a>`;
+      const mins=t.book.minutes?'约'+t.book.minutes+'分钟 · ':'';
+      body+=`<a class="link booklink" href="${enc(t.book.file)}" download>📖 下载今日绘本：${t.book.name}<br><span style="font-weight:400;font-size:12px;opacity:.9">${mins}可打印</span></a>`;
     }
     card.innerHTML=`<div class="th"><div class="num">${i+1}</div><div class="tt"><div class="t1">${t.title}</div><div class="t2">${t.detail||kind}</div></div><div class="chk ${done.includes(i)?'on':''}" data-i="${i}">✓</div></div><div class="body">${body}</div>`;
     L.appendChild(card);
