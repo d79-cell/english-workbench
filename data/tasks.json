@@ -108,7 +108,12 @@
           "type": "reading",
           "title": "Oxford Owl 免费电子书读 1 本短绘本",
           "detail": "网址 oxfordowl.co.uk，读后说 3 句话大意",
-          "link": "https://www.oxfordowl.co.uk/"
+          "link": "https://www.oxfordowl.co.uk/",
+          "book": {
+            "file": "绘本/day03.pdf",
+            "name": "It's Mine 这是我的！",
+            "day": 3
+          }
         }
       ]
     },
@@ -323,7 +328,12 @@
             "Healthy",
             "Problem"
           ],
-          "link": "https://www.oxfordowl.co.uk/"
+          "link": "https://www.oxfordowl.co.uk/",
+          "book": {
+            "file": "绘本/day09.pdf",
+            "name": "I am a Bunny 我是一只小兔子",
+            "day": 9
+          }
         }
       ]
     },
@@ -399,7 +409,12 @@
             "Land",
             "Shop"
           ],
-          "link": "https://www.oxfordowl.co.uk/"
+          "link": "https://www.oxfordowl.co.uk/",
+          "book": {
+            "file": "绘本/day11.pdf",
+            "name": "Click，Clack，Moo Crows That Type 会打字的奶牛",
+            "day": 11
+          }
         }
       ]
     },
@@ -473,7 +488,12 @@
             "Tip",
             "Similar"
           ],
-          "link": "https://www.oxfordowl.co.uk/"
+          "link": "https://www.oxfordowl.co.uk/",
+          "book": {
+            "file": "绘本/day13.pdf",
+            "name": "Share My Ice Cream？分享我的冰淇凌",
+            "day": 13
+          }
         }
       ]
     },
@@ -511,7 +531,12 @@
             "Recycle",
             "Friendship"
           ],
-          "link": "https://www.oxfordowl.co.uk/"
+          "link": "https://www.oxfordowl.co.uk/",
+          "book": {
+            "file": "绘本/day14.pdf",
+            "name": "The Red Ripe Strawberry 谁要吃草莓 ？",
+            "day": 14
+          }
         }
       ]
     },
@@ -617,7 +642,12 @@
           "type": "reading",
           "title": "Oxford Owl 绘本 1 本",
           "detail": "读后复述 3 句",
-          "link": "https://www.oxfordowl.co.uk/"
+          "link": "https://www.oxfordowl.co.uk/",
+          "book": {
+            "file": "绘本/day17.pdf",
+            "name": "Look What I've Got 看看我有什么 ！",
+            "day": 17
+          }
         }
       ]
     },
@@ -653,7 +683,12 @@
             "Bright",
             "Shape"
           ],
-          "link": "https://www.oxfordowl.co.uk/"
+          "link": "https://www.oxfordowl.co.uk/",
+          "book": {
+            "file": "绘本/day18.pdf",
+            "name": "Kiss Good Night Sam 亲亲晚安，山姆",
+            "day": 18
+          }
         }
       ]
     },
@@ -761,7 +796,12 @@
           "type": "reading",
           "title": "读绘本 1 本",
           "detail": "Oxford Owl",
-          "link": "https://www.oxfordowl.co.uk/"
+          "link": "https://www.oxfordowl.co.uk/",
+          "book": {
+            "file": "绘本/day21.pdf",
+            "name": "Duck on A Bike 鸭子骑车记",
+            "day": 21
+          }
         }
       ]
     },
@@ -865,7 +905,12 @@
           "type": "reading",
           "title": "绘本 1 本",
           "detail": "Oxford Owl",
-          "link": "https://www.oxfordowl.co.uk/"
+          "link": "https://www.oxfordowl.co.uk/",
+          "book": {
+            "file": "绘本/day24.pdf",
+            "name": "Bear Noel 大熊诺尔的故事",
+            "day": 24
+          }
         }
       ]
     },
@@ -979,7 +1024,12 @@
           "type": "reading",
           "title": "Oxford Owl 分级书连读 1 本",
           "detail": "读后复述",
-          "link": "https://www.oxfordowl.co.uk/"
+          "link": "https://www.oxfordowl.co.uk/",
+          "book": {
+            "file": "绘本/day27.pdf",
+            "name": "Winnie in Winter 女巫温妮过冬",
+            "day": 27
+          }
         }
       ]
     },
