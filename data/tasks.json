@@ -110,9 +110,10 @@
           "detail": "网址 oxfordowl.co.uk，读后说 3 句话大意",
           "link": "https://www.oxfordowl.co.uk/",
           "book": {
-            "file": "绘本/day03.pdf",
-            "name": "It's Mine 这是我的！",
-            "day": 3
+            "file": "绘本/day07.pdf",
+            "name": "day07：Noisy Nora 吵闹的诺拉",
+            "day": 7,
+            "minutes": 7.1
           }
         }
       ]
@@ -330,9 +331,10 @@
           ],
           "link": "https://www.oxfordowl.co.uk/",
           "book": {
-            "file": "绘本/day09.pdf",
-            "name": "I am a Bunny 我是一只小兔子",
-            "day": 9
+            "file": "绘本/day48.pdf",
+            "name": "day48：King Rollo and New Stockings 国王的新袜子",
+            "day": 48,
+            "minutes": 7.2
           }
         }
       ]
@@ -411,9 +413,10 @@
           ],
           "link": "https://www.oxfordowl.co.uk/",
           "book": {
-            "file": "绘本/day11.pdf",
-            "name": "Click，Clack，Moo Crows That Type 会打字的奶牛",
-            "day": 11
+            "file": "绘本/day25.pdf",
+            "name": "day25：I Want My Mum 小公主想找妈妈",
+            "day": 25,
+            "minutes": 7.2
           }
         }
       ]
@@ -490,9 +493,10 @@
           ],
           "link": "https://www.oxfordowl.co.uk/",
           "book": {
-            "file": "绘本/day13.pdf",
-            "name": "Share My Ice Cream？分享我的冰淇凌",
-            "day": 13
+            "file": "绘本/day51.pdf",
+            "name": "day51：Get a Gorilla Out of Bathtub 把大猩猩从浴缸请出来",
+            "day": 51,
+            "minutes": 7.4
           }
         }
       ]
@@ -533,9 +537,10 @@
           ],
           "link": "https://www.oxfordowl.co.uk/",
           "book": {
-            "file": "绘本/day14.pdf",
-            "name": "The Red Ripe Strawberry 谁要吃草莓 ？",
-            "day": 14
+            "file": "绘本/day02.pdf",
+            "name": "day02：Where's My Teddy 我的泰迪熊去哪了",
+            "day": 2,
+            "minutes": 7.8
           }
         }
       ]
@@ -644,9 +649,10 @@
           "detail": "读后复述 3 句",
           "link": "https://www.oxfordowl.co.uk/",
           "book": {
-            "file": "绘本/day17.pdf",
-            "name": "Look What I've Got 看看我有什么 ！",
-            "day": 17
+            "file": "绘本/day50.pdf",
+            "name": "day50：Lets be Friends Again 我们做回朋友吧",
+            "day": 50,
+            "minutes": 7.8
           }
         }
       ]
@@ -685,9 +691,10 @@
           ],
           "link": "https://www.oxfordowl.co.uk/",
           "book": {
-            "file": "绘本/day18.pdf",
-            "name": "Kiss Good Night Sam 亲亲晚安，山姆",
-            "day": 18
+            "file": "绘本/day46.pdf",
+            "name": "day46：The Perfect Pet 母鸡的完美宠物",
+            "day": 46,
+            "minutes": 8.4
           }
         }
       ]
@@ -798,9 +805,10 @@
           "detail": "Oxford Owl",
           "link": "https://www.oxfordowl.co.uk/",
           "book": {
-            "file": "绘本/day21.pdf",
-            "name": "Duck on A Bike 鸭子骑车记",
-            "day": 21
+            "file": "绘本/day17.pdf",
+            "name": "day17：Look What I've Got 看看我有什么 ！",
+            "day": 17,
+            "minutes": 8.7
           }
         }
       ]
@@ -907,9 +915,10 @@
           "detail": "Oxford Owl",
           "link": "https://www.oxfordowl.co.uk/",
           "book": {
-            "file": "绘本/day24.pdf",
-            "name": "Bear Noel 大熊诺尔的故事",
-            "day": 24
+            "file": "绘本/day15.pdf",
+            "name": "day15：Harris Finds His Feet 哈里的大脚",
+            "day": 15,
+            "minutes": 9.6
           }
         }
       ]
@@ -1026,9 +1035,10 @@
           "detail": "读后复述",
           "link": "https://www.oxfordowl.co.uk/",
           "book": {
-            "file": "绘本/day27.pdf",
-            "name": "Winnie in Winter 女巫温妮过冬",
-            "day": 27
+            "file": "绘本/day10.pdf",
+            "name": "day10：MaMa Do You Love Me 妈妈，你爱我吗",
+            "day": 10,
+            "minutes": 9.6
           }
         }
       ]
