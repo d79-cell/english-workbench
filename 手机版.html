@@ -70,6 +70,7 @@
   .word .c{font-size:11.5px;color:var(--ink3);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
   .link{display:block;text-align:center;background:var(--blue);color:#fff;border-radius:11px;padding:13px;text-decoration:none;font-weight:600;font-size:14px}
+  .booklink{display:block;text-align:center;background:var(--warm);color:#fff;border-radius:11px;padding:13px;text-decoration:none;font-weight:600;font-size:14px;margin-top:8px}
   .plain{font-size:14px;color:var(--ink2)}
 
   .recbox{margin-top:10px;border:1px dashed #d8b98f;background:#fffaf3;border-radius:10px;padding:11px}
@@ -235,6 +236,9 @@ function render(){
       body=`<a class="link" href="${t.link||'https://www.oxfordowl.co.uk/'}" target="_blank">打开免费绘本 →</a>`;
     }else{
       body='<div class="plain">'+(t.detail||'')+'</div>';
+    }
+    if(t.book){
+      body+=`<a class="link booklink" href="${enc(t.book.file)}" download>📖 下载今日绘本：${t.book.name}（可打印）</a>`;
     }
     card.innerHTML=`<div class="th"><div class="num">${i+1}</div><div class="tt"><div class="t1">${t.title}</div><div class="t2">${t.detail||kind}</div></div><div class="chk ${done.includes(i)?'on':''}" data-i="${i}">✓</div></div><div class="body">${body}</div>`;
     L.appendChild(card);
