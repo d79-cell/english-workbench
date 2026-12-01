@@ -101,7 +101,7 @@
 <body>
 <div class="top">
   <h1><span class="dot"></span>英语每日工作台</h1>
-  <div class="sub">外研版三起点五上 · 每天 30 分钟</div>
+  <div class="sub">外研版三起点五上 · 每天 30 分钟　<a href="云同步设置.html" style="font-size:12px;color:var(--accent);text-decoration:none">☁ 云同步</a></div>
 </div>
 
 <div class="wrap">
@@ -134,7 +134,54 @@ function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const MEM_KEY='engwb_memory_v1';
 const EB_INTERVALS=[0,1,2,4,7,15,30,60]; // lv:0新词/错词→1天→2天→4天→7天→15天→30天→60天
 function memAll(){try{return JSON.parse(localStorage.getItem(MEM_KEY)||'{}')}catch(e){return {}}}
-function memSave(m){localStorage.setItem(MEM_KEY,JSON.stringify(m))}
+// 双写：本地缓存 + 后台文件（server.py 的 /api/memory）。线上静态站无此接口，失败静默忽略。
+function memSave(m){
+  localStorage.setItem(MEM_KEY,JSON.stringify(m));
+  try{
+    fetch('/api/memory',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)}).catch(()=>{});
+  }catch(e){}
+  cloudPush(m);
+}
+// ===== 云同步（JSONBin）：两端共用一份记忆，配置在“云同步设置”页填一次 =====
+function cloudCfg(){try{return JSON.parse(localStorage.getItem('engwb_cloud_cfg')||'null')}catch(e){return null}}
+function cloudPush(m){
+  const c=cloudCfg();if(!c||!c.binId||!c.key)return;
+  try{
+    fetch('https://api.jsonbin.io/v3/b/'+c.binId,{
+      method:'PUT',
+      headers:{'Content-Type':'application/json','X-Master-Key':c.key},
+      body:JSON.stringify(m)
+    }).catch(()=>{});
+  }catch(e){}
+}
+function cloudPull(cb){
+  const c=cloudCfg();
+  if(!c||!c.binId||!c.key){cb&&cb(null);return}
+  try{
+    fetch('https://api.jsonbin.io/v3/b/'+c.binId+'/latest',{
+      headers:{'X-Master-Key':c.key},cache:'no-store'
+    }).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+      const m=j&&j.record?j.record:null;
+      if(m&&typeof m==='object'&&!Array.isArray(m)){
+        localStorage.setItem(MEM_KEY,JSON.stringify(m));cb&&cb(m);
+      } else cb&&cb(null);
+    }).catch(()=>cb&&cb(null));
+  }catch(e){cb&&cb(null)}
+}
+// 启动时：云端优先（若配置），否则本地后台文件，否则本地缓存
+function memBootstrap(){
+  if(cloudCfg()){
+    cloudPull(()=>render());
+    return;
+  }
+  try{
+    fetch('/api/memory',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(m=>{
+      if(m&&typeof m==='object'&&!Array.isArray(m)&&Object.keys(m).length>0){
+        localStorage.setItem(MEM_KEY,JSON.stringify(m));render();
+      }
+    }).catch(()=>{});
+  }catch(e){}
+}
 function memKey(w){return w.toLowerCase().trim()}
 function dateAdd(dstr,n){const d=new Date(dstr+'T00:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function daysBetween(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000)}
@@ -183,6 +230,7 @@ fetch('data/tasks.json').then(r=>r.json()).then(async t=>{
   const [w,a]=await Promise.all([fetch('data/wordlist.json').then(r=>r.json()),fetch('data/wordaudio.json').then(r=>r.json())]);
   D=t.days;W=w;A=a;
   let i=D.findIndex(x=>x.date===today());cur=i<0?0:i;render();
+  memBootstrap();
 }).catch(e=>document.getElementById('list').innerHTML='<div class="empty">加载失败：'+e+'</div>');
 
 function play(src,btn){
