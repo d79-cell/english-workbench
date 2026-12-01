@@ -134,17 +134,18 @@ function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const MEM_KEY='engwb_memory_v1';
 const EB_INTERVALS=[0,1,2,4,7,15,30,60]; // lv:0新词/错词→1天→2天→4天→7天→15天→30天→60天
 function memAll(){try{return JSON.parse(localStorage.getItem(MEM_KEY)||'{}')}catch(e){return {}}}
-// 双写：本地缓存 + 后台文件（server.py 的 /api/memory）。线上静态站无此接口，失败静默忽略。
-const isLocal=()=>/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+// 双写：浏览器缓存 + 同源后台文件（server.py 的 /api/memory）。
+// 本地版(127.0.0.1)和服务器版都自动同步；GitHub静态站无此接口，自动降级为本地缓存。
+const canCloud=()=>!/github\.io$/i.test(location.hostname);
 function memSave(m){
   localStorage.setItem(MEM_KEY,JSON.stringify(m));
-  if(isLocal()){
+  if(canCloud()){
     try{fetch('/api/memory',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)}).catch(()=>{})}catch(e){}
   }
 }
-// 启动时：本地版以后台文件为准，线上版用浏览器缓存
+// 启动时：后台文件为准（本地版/服务器版），静态站用浏览器缓存
 function memBootstrap(){
-  if(!isLocal())return;
+  if(!canCloud())return;
   try{
     fetch('/api/memory',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(m=>{
       if(m&&typeof m==='object'&&!Array.isArray(m)&&Object.keys(m).length>0){
