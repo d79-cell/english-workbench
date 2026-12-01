@@ -45,21 +45,11 @@ code{background:#f0f3f1;padding:2px 6px;border-radius:5px;font-size:12px;word-br
     <div class="msg" id="msg2"></div>
   </div>
 
-  <div class="card">
-    <h2>方法二：自动云同步 <span class="badge" style="background:#9aa5a2">可选</span></h2>
-    <div class="step" style="color:var(--ink2)">如果你有能正常收海外邮件的邮箱，可以用 kvdb.io 做自动同步。在 <a href="https://kvdb.io/login" target="_blank">kvdb.io/login</a> 用邮箱登录收验证邮件激活，把存储空间 ID 填下方保存，再把生成的同步配置发到手机导入。</div>
-    <input id="bid" type="text" placeholder="kvdb 存储空间 ID">
-    <button id="save">保存并测试</button>
-    <div class="msg" id="msg3"></div>
-    <textarea id="cfgout" readonly placeholder="同步配置生成在这里"></textarea>
-  </div>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
 const MEM_KEY='engwb_memory_v1';
-const BASE='https://kvdb.io/';
-const CKEY='engwb_memory';
 function getMem(){try{return JSON.parse(localStorage.getItem(MEM_KEY)||'{}')}catch(e){return {}}}
 function setMem(m){
   localStorage.setItem(MEM_KEY,JSON.stringify(m));
@@ -99,22 +89,6 @@ $('doImport').onclick=()=>{
   }catch(e){$('msg2').innerHTML='<span class="err">导入失败：'+e.message+'</span>'}
 };
 
-// kvdb 可选自动同步
-function cfgText(bid){return 'CLOUDSYNC:'+b64(JSON.stringify({provider:'kvdb',bid:bid}))}
-$('save').onclick=async()=>{
-  const bid=$('bid').value.trim();
-  if(!bid){$('msg3').innerHTML='<span class="err">请先填存储空间 ID</span>';return}
-  $('save').disabled=true;$('msg3').textContent='测试中…';
-  try{
-    const r=await fetch(BASE+bid+'/'+CKEY,{method:'PUT',headers:{'Content-Type':'text/plain'},body:JSON.stringify(getMem())});
-    const t=await r.text();
-    if(!r.ok||/not verified|not found/i.test(t))throw new Error(t.slice(0,60));
-    localStorage.setItem('engwb_cloud_cfg',JSON.stringify({provider:'kvdb',bid:bid}));
-    $('cfgout').value=cfgText(bid);
-    $('msg3').innerHTML='<span class="ok">连接成功！配置已生成，发到手机导入即可自动同步。</span>';
-  }catch(e){$('msg3').innerHTML='<span class="err">'+e.message+'</span>'}
-  $('save').disabled=false;
-};
 </script>
 </body>
 </html>
