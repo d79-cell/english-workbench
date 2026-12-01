@@ -233,7 +233,7 @@ function render(){
         return `<div class="word"><button class="sp" data-src="${hit&&hit.file?hit.file:''}" ${src?'':'disabled'}>▶</button><span class="txt"><span class="w">${w}</span><span class="c">${hit?hit.cn:''}</span></span>${src?`<audio preload="none" src="${src}"></audio>`:''}</div>`;
       }).join('')+'</div>';
     }else if(t.type==='reading'){
-      body='<div class="plain">'+(t.detail||'')+'</div>';
+      body='';
     }else{
       body='<div class="plain">'+(t.detail||'')+'</div>';
     }
