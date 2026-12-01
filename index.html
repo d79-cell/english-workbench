@@ -238,7 +238,7 @@ function render(){
       body='<div class="plain">'+(t.detail||'')+'</div>';
     }
     if(t.books){
-      body+='<div style="font-size:12px;color:var(--ink3);margin-top:10px">📖 今日绘本 2 本（各约4分钟，带朗读音频）：</div>';
+      body+='<div style="font-size:12px;color:var(--ink3);margin-top:10px">📖 今日绘本（约4分钟，带朗读音频）：</div>';
       t.books.forEach((bk,j)=>{
         const url='绘本阅读.html?book='+encodeURIComponent(bk.folder)+'&n='+bk.pages+'&name='+encodeURIComponent(bk.name)+'&audio='+encodeURIComponent(bk.audio);
         body+=`<a class="link booklink" href="${url}" target="_blank">${j+1}. ${bk.name}<br><span style="font-weight:400;font-size:12px;opacity:.9">在线翻页 · 可听朗读 · 全屏</span></a>`;
