@@ -109,13 +109,20 @@
           "title": "Oxford Owl 免费电子书读 1 本短绘本",
           "detail": "网址 oxfordowl.co.uk，读后说 3 句话大意",
           "link": "https://www.oxfordowl.co.uk/",
-          "book": {
-            "file": "绘本/day07.pdf",
-            "name": "day07：Noisy Nora 吵闹的诺拉",
-            "day": 7,
-            "minutes": 7.1,
-            "pages": 28
-          }
+          "books": [
+            {
+              "folder": "L5_小火龙",
+              "pages": 35,
+              "audio": "绘本/L5_小火龙.mp3",
+              "name": "小火龙"
+            },
+            {
+              "folder": "L5_喋喋不休的水龟",
+              "pages": 35,
+              "audio": "绘本/L5_喋喋不休的水龟.mp3",
+              "name": "喋喋不休的水龟"
+            }
+          ]
         }
       ]
     },
@@ -331,13 +338,20 @@
             "Problem"
           ],
           "link": "https://www.oxfordowl.co.uk/",
-          "book": {
-            "file": "绘本/day48.pdf",
-            "name": "day48：King Rollo and New Stockings 国王的新袜子",
-            "day": 48,
-            "minutes": 7.2,
-            "pages": 15
-          }
+          "books": [
+            {
+              "folder": "L5_杰克的三明治",
+              "pages": 35,
+              "audio": "绘本/L5_杰克的三明治.mp3",
+              "name": "杰克的三明治"
+            },
+            {
+              "folder": "L5_锁在门外",
+              "pages": 34,
+              "audio": "绘本/L5_锁在门外.mp3",
+              "name": "锁在门外"
+            }
+          ]
         }
       ]
     },
@@ -414,13 +428,20 @@
             "Shop"
           ],
           "link": "https://www.oxfordowl.co.uk/",
-          "book": {
-            "file": "绘本/day25.pdf",
-            "name": "day25：I Want My Mum 小公主想找妈妈",
-            "day": 25,
-            "minutes": 7.2,
-            "pages": 16
-          }
+          "books": [
+            {
+              "folder": "L5_吵闹的郊游",
+              "pages": 35,
+              "audio": "绘本/L5_吵闹的郊游.mp3",
+              "name": "吵闹的郊游"
+            },
+            {
+              "folder": "L5_球迷阿尔夫",
+              "pages": 35,
+              "audio": "绘本/L5_球迷阿尔夫.mp3",
+              "name": "球迷阿尔夫"
+            }
+          ]
         }
       ]
     },
@@ -495,13 +516,20 @@
             "Similar"
           ],
           "link": "https://www.oxfordowl.co.uk/",
-          "book": {
-            "file": "绘本/day51.pdf",
-            "name": "day51：Get a Gorilla Out of Bathtub 把大猩猩从浴缸请出来",
-            "day": 51,
-            "minutes": 7.4,
-            "pages": 17
-          }
+          "books": [
+            {
+              "folder": "L7_小狗英雄",
+              "pages": 36,
+              "audio": "绘本/L7_小狗英雄.mp3",
+              "name": "小狗英雄"
+            },
+            {
+              "folder": "L7_我才不要穿",
+              "pages": 36,
+              "audio": "绘本/L7_我才不要穿.mp3",
+              "name": "我才不要穿"
+            }
+          ]
         }
       ]
     },
@@ -540,13 +568,20 @@
             "Friendship"
           ],
           "link": "https://www.oxfordowl.co.uk/",
-          "book": {
-            "file": "绘本/day02.pdf",
-            "name": "day02：Where's My Teddy 我的泰迪熊去哪了",
-            "day": 2,
-            "minutes": 7.8,
-            "pages": 22
-          }
+          "books": [
+            {
+              "folder": "L7_楼梯间怪兽",
+              "pages": 36,
+              "audio": "绘本/L7_楼梯间怪兽.mp3",
+              "name": "楼梯间怪兽"
+            },
+            {
+              "folder": "L7_罗里失声了",
+              "pages": 36,
+              "audio": "绘本/L7_罗里失声了.mp3",
+              "name": "罗里失声了"
+            }
+          ]
         }
       ]
     },
@@ -653,13 +688,20 @@
           "title": "Oxford Owl 绘本 1 本",
           "detail": "读后复述 3 句",
           "link": "https://www.oxfordowl.co.uk/",
-          "book": {
-            "file": "绘本/day50.pdf",
-            "name": "day50：Lets be Friends Again 我们做回朋友吧",
-            "day": 50,
-            "minutes": 7.8,
-            "pages": 28
-          }
+          "books": [
+            {
+              "folder": "L7_蟾蜍拼命游",
+              "pages": 36,
+              "audio": "绘本/L7_蟾蜍拼命游.mp3",
+              "name": "蟾蜍拼命游"
+            },
+            {
+              "folder": "L7_鲨鱼小羞",
+              "pages": 35,
+              "audio": "绘本/L7_鲨鱼小羞.mp3",
+              "name": "鲨鱼小羞"
+            }
+          ]
         }
       ]
     },
@@ -696,13 +738,20 @@
             "Shape"
           ],
           "link": "https://www.oxfordowl.co.uk/",
-          "book": {
-            "file": "绘本/day46.pdf",
-            "name": "day46：The Perfect Pet 母鸡的完美宠物",
-            "day": 46,
-            "minutes": 8.4,
-            "pages": 16
-          }
+          "books": [
+            {
+              "folder": "L5_小火龙",
+              "pages": 35,
+              "audio": "绘本/L5_小火龙.mp3",
+              "name": "小火龙"
+            },
+            {
+              "folder": "L5_喋喋不休的水龟",
+              "pages": 35,
+              "audio": "绘本/L5_喋喋不休的水龟.mp3",
+              "name": "喋喋不休的水龟"
+            }
+          ]
         }
       ]
     },
@@ -811,13 +860,20 @@
           "title": "读绘本 1 本",
           "detail": "Oxford Owl",
           "link": "https://www.oxfordowl.co.uk/",
-          "book": {
-            "file": "绘本/day17.pdf",
-            "name": "day17：Look What I've Got 看看我有什么 ！",
-            "day": 17,
-            "minutes": 8.7,
-            "pages": 34
-          }
+          "books": [
+            {
+              "folder": "L5_杰克的三明治",
+              "pages": 35,
+              "audio": "绘本/L5_杰克的三明治.mp3",
+              "name": "杰克的三明治"
+            },
+            {
+              "folder": "L5_锁在门外",
+              "pages": 34,
+              "audio": "绘本/L5_锁在门外.mp3",
+              "name": "锁在门外"
+            }
+          ]
         }
       ]
     },
@@ -922,13 +978,20 @@
           "title": "绘本 1 本",
           "detail": "Oxford Owl",
           "link": "https://www.oxfordowl.co.uk/",
-          "book": {
-            "file": "绘本/day15.pdf",
-            "name": "day15：Harris Finds His Feet 哈里的大脚",
-            "day": 15,
-            "minutes": 9.6,
-            "pages": 17
-          }
+          "books": [
+            {
+              "folder": "L5_吵闹的郊游",
+              "pages": 35,
+              "audio": "绘本/L5_吵闹的郊游.mp3",
+              "name": "吵闹的郊游"
+            },
+            {
+              "folder": "L5_球迷阿尔夫",
+              "pages": 35,
+              "audio": "绘本/L5_球迷阿尔夫.mp3",
+              "name": "球迷阿尔夫"
+            }
+          ]
         }
       ]
     },
@@ -1043,13 +1106,20 @@
           "title": "Oxford Owl 分级书连读 1 本",
           "detail": "读后复述",
           "link": "https://www.oxfordowl.co.uk/",
-          "book": {
-            "file": "绘本/day10.pdf",
-            "name": "day10：MaMa Do You Love Me 妈妈，你爱我吗",
-            "day": 10,
-            "minutes": 9.6,
-            "pages": 28
-          }
+          "books": [
+            {
+              "folder": "L7_小狗英雄",
+              "pages": 36,
+              "audio": "绘本/L7_小狗英雄.mp3",
+              "name": "小狗英雄"
+            },
+            {
+              "folder": "L7_我才不要穿",
+              "pages": 36,
+              "audio": "绘本/L7_我才不要穿.mp3",
+              "name": "我才不要穿"
+            }
+          ]
         }
       ]
     },
