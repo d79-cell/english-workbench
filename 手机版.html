@@ -145,28 +145,26 @@ function memSave(m){
 }
 // ===== 云同步（JSONBin）：两端共用一份记忆，配置在“云同步设置”页填一次 =====
 function cloudCfg(){try{return JSON.parse(localStorage.getItem('engwb_cloud_cfg')||'null')}catch(e){return null}}
+const CLOUD_KEY='engwb_memory';
 function cloudPush(m){
-  const c=cloudCfg();if(!c||!c.binId||!c.key)return;
+  const c=cloudCfg();if(!c||!c.bid)return;
   try{
-    fetch('https://api.jsonbin.io/v3/b/'+c.binId,{
-      method:'PUT',
-      headers:{'Content-Type':'application/json','X-Master-Key':c.key},
-      body:JSON.stringify(m)
+    fetch('https://kvdb.io/'+c.bid+'/'+CLOUD_KEY,{
+      method:'PUT',headers:{'Content-Type':'text/plain'},body:JSON.stringify(m),cache:'no-store'
     }).catch(()=>{});
   }catch(e){}
 }
 function cloudPull(cb){
   const c=cloudCfg();
-  if(!c||!c.binId||!c.key){cb&&cb(null);return}
+  if(!c||!c.bid){cb&&cb(null);return}
   try{
-    fetch('https://api.jsonbin.io/v3/b/'+c.binId+'/latest',{
-      headers:{'X-Master-Key':c.key},cache:'no-store'
-    }).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
-      const m=j&&j.record?j.record:null;
-      if(m&&typeof m==='object'&&!Array.isArray(m)){
-        localStorage.setItem(MEM_KEY,JSON.stringify(m));cb&&cb(m);
-      } else cb&&cb(null);
-    }).catch(()=>cb&&cb(null));
+    fetch('https://kvdb.io/'+c.bid+'/'+CLOUD_KEY,{cache:'no-store'})
+      .then(r=>r.ok?r.text():Promise.reject()).then(txt=>{
+        let m=null;try{m=JSON.parse(txt)}catch(e){}
+        if(m&&typeof m==='object'&&!Array.isArray(m)){
+          localStorage.setItem(MEM_KEY,JSON.stringify(m));cb&&cb(m);
+        } else cb&&cb(null);
+      }).catch(()=>cb&&cb(null));
   }catch(e){cb&&cb(null)}
 }
 // 启动时：云端优先（若配置），否则本地后台文件，否则本地缓存
