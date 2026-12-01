@@ -135,11 +135,12 @@ const MEM_KEY='engwb_memory_v1';
 const EB_INTERVALS=[0,1,2,4,7,15,30,60]; // lv:0新词/错词→1天→2天→4天→7天→15天→30天→60天
 function memAll(){try{return JSON.parse(localStorage.getItem(MEM_KEY)||'{}')}catch(e){return {}}}
 // 双写：本地缓存 + 后台文件（server.py 的 /api/memory）。线上静态站无此接口，失败静默忽略。
+const isLocal=()=>/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 function memSave(m){
   localStorage.setItem(MEM_KEY,JSON.stringify(m));
-  try{
-    fetch('/api/memory',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)}).catch(()=>{});
-  }catch(e){}
+  if(isLocal()){
+    try{fetch('/api/memory',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)}).catch(()=>{})}catch(e){}
+  }
   cloudPush(m);
 }
 // ===== 云同步（JSONBin）：两端共用一份记忆，配置在“云同步设置”页填一次 =====
@@ -174,6 +175,7 @@ function memBootstrap(){
     cloudPull(()=>render());
     return;
   }
+  if(!isLocal())return; // 线上无本地文件接口
   try{
     fetch('/api/memory',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(m=>{
       if(m&&typeof m==='object'&&!Array.isArray(m)&&Object.keys(m).length>0){
