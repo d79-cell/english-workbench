@@ -101,7 +101,7 @@
 <body>
 <div class="top">
   <h1><span class="dot"></span>英语每日工作台</h1>
-  <div class="sub">外研版三起点五上 · 每天 30 分钟　<a href="云同步设置.html" style="font-size:12px;color:var(--accent);text-decoration:none">☁ 云同步</a></div>
+  <div class="sub">外研版三起点五上 · 每天 30 分钟　<a href="云同步设置.html" style="font-size:12px;color:var(--accent);text-decoration:none">☁ 记忆同步</a></div>
 </div>
 
 <div class="wrap">
@@ -141,39 +141,10 @@ function memSave(m){
   if(isLocal()){
     try{fetch('/api/memory',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)}).catch(()=>{})}catch(e){}
   }
-  cloudPush(m);
 }
-// ===== 云同步（JSONBin）：两端共用一份记忆，配置在“云同步设置”页填一次 =====
-function cloudCfg(){try{return JSON.parse(localStorage.getItem('engwb_cloud_cfg')||'null')}catch(e){return null}}
-const CLOUD_KEY='engwb_memory';
-function cloudPush(m){
-  const c=cloudCfg();if(!c||!c.bid)return;
-  try{
-    fetch('https://kvdb.io/'+c.bid+'/'+CLOUD_KEY,{
-      method:'PUT',headers:{'Content-Type':'text/plain'},body:JSON.stringify(m),cache:'no-store'
-    }).catch(()=>{});
-  }catch(e){}
-}
-function cloudPull(cb){
-  const c=cloudCfg();
-  if(!c||!c.bid){cb&&cb(null);return}
-  try{
-    fetch('https://kvdb.io/'+c.bid+'/'+CLOUD_KEY,{cache:'no-store'})
-      .then(r=>r.ok?r.text():Promise.reject()).then(txt=>{
-        let m=null;try{m=JSON.parse(txt)}catch(e){}
-        if(m&&typeof m==='object'&&!Array.isArray(m)){
-          localStorage.setItem(MEM_KEY,JSON.stringify(m));cb&&cb(m);
-        } else cb&&cb(null);
-      }).catch(()=>cb&&cb(null));
-  }catch(e){cb&&cb(null)}
-}
-// 启动时：云端优先（若配置），否则本地后台文件，否则本地缓存
+// 启动时：本地版以后台文件为准，线上版用浏览器缓存
 function memBootstrap(){
-  if(cloudCfg()){
-    cloudPull(()=>render());
-    return;
-  }
-  if(!isLocal())return; // 线上无本地文件接口
+  if(!isLocal())return;
   try{
     fetch('/api/memory',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(m=>{
       if(m&&typeof m==='object'&&!Array.isArray(m)&&Object.keys(m).length>0){
