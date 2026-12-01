@@ -68,6 +68,13 @@
   .word .txt{min-width:0}
   .word .w{font-size:14px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .word .c{font-size:11.5px;color:var(--ink3);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .word .fb{display:flex;gap:4px;margin-left:auto;flex-shrink:0}
+  .word .fb button{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#9aa5a2;font-size:15px;font-family:inherit;padding:0;line-height:1}
+  .word .fb button.yes{background:#e3f4ec;color:#1a8a5a;border-color:#7fc7a3}
+  .word .fb button.no{background:#fdeaea;color:#c0392b;border-color:#e59a94}
+  .word.due{border-color:#e8b96a;background:#fffaf0}
+  .word .tag{font-size:10px;color:#b07a1e;background:#fff0d6;border-radius:4px;padding:1px 4px;margin-top:2px;display:inline-block}
+  .memhint{font-size:11.5px;color:var(--ink3);margin-top:8px;text-align:center}
 
   .link{display:block;text-align:center;background:var(--blue);color:#fff;border-radius:11px;padding:13px;text-decoration:none;font-weight:600;font-size:14px}
   .booklink{display:block;text-align:center;background:var(--warm);color:#fff;border-radius:11px;padding:13px;text-decoration:none;font-weight:600;font-size:14px;margin-top:8px}
@@ -122,6 +129,55 @@ function key(d){return 'engwb_done_'+d}
 function got(d){try{return JSON.parse(localStorage.getItem(key(d))||'[]')}catch(e){return []}}
 function put(d,a){localStorage.setItem(key(d),JSON.stringify(a))}
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+// ===== 艾宾浩斯记忆库（跨天累计，按词记录掌握等级与下次复习日） =====
+const MEM_KEY='engwb_memory_v1';
+const EB_INTERVALS=[0,1,2,4,7,15,30,60]; // lv:0新词/错词→1天→2天→4天→7天→15天→30天→60天
+function memAll(){try{return JSON.parse(localStorage.getItem(MEM_KEY)||'{}')}catch(e){return {}}}
+function memSave(m){localStorage.setItem(MEM_KEY,JSON.stringify(m))}
+function memKey(w){return w.toLowerCase().trim()}
+function dateAdd(dstr,n){const d=new Date(dstr+'T00:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function daysBetween(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000)}
+// 取某词记忆状态；无记录视为新词
+function memGet(w){return memAll()[memKey(w)]||null}
+// 记录一次听写判定（v:'ok'|'no'）；同一天改判不会重复累计
+function memMark(w,v){
+  const m=memAll(),k=memKey(w),t=today();
+  const e=m[k]||{lv:0,seen:0,ok:0,no:0,last:'',next:t,markDay:'',mark:''};
+  const firstToday=(e.markDay!==t);
+  if(firstToday){e.seen=(e.seen||0)+1;}
+  // 改判：先撤销当天旧判定的影响
+  if(!firstToday&&e.mark&&e.mark!==v){
+    if(e.mark==='ok')e.lv=Math.max(0,(e.lv||0)-1);
+    else e.no=Math.max(0,(e.no||0)-1);
+  }
+  e.markDay=t;e.mark=v;e.last=t;
+  if(v==='ok'){e.lv=Math.min(7,(e.lv||0)+1);e.ok=(e.ok||0)+(firstToday?1:0);}
+  else{e.lv=0;e.no=(e.no||0)+(firstToday||e.mark!=='no'?1:0);}
+  e.next=dateAdd(t,EB_INTERVALS[e.lv]||1);
+  e.word=w; // 记住原型拼写，供到期复习词显示
+  m[k]=e;memSave(m);return e;
+}
+// 今日听写词表：计划词 + 到期复习词（错词优先），去重
+function dueWords(plan,t){
+  const m=memAll(),tod=today(),out=[];
+  const seen=new Set();
+  plan.forEach(w=>{out.push({w,due:false});seen.add(memKey(w))});
+  // 到期复习词：next<=今天 且不在计划词里
+  Object.keys(m).forEach(k=>{
+    const e=m[k];if(e.next&&e.next<=tod&&!seen.has(k)){
+      const real=(t.words||[]).find(x=>memKey(x)===k)||e.word||k;
+      out.push({w:real,due:true});seen.add(k);
+    }
+  });
+  // 排序：错词(no>0)最前 → 到期复习 → 计划新词
+  const score=x=>{
+    const e=m[memKey(x.w)]||{};
+    return (e.no||0)*10+(x.due?5:0)+((e.lv===0&&e.seen)?3:0);
+  };
+  out.sort((a,b)=>score(b)-score(a));
+  return out;
+}
 
 fetch('data/tasks.json').then(r=>r.json()).then(async t=>{
   const [w,a]=await Promise.all([fetch('data/wordlist.json').then(r=>r.json()),fetch('data/wordaudio.json').then(r=>r.json())]);
@@ -227,11 +283,18 @@ function render(){
     }else if(t.type==='words'){
       let wa=A[d.unit]||[];
       if(!wa.length||d.unit.includes('-')||d.unit.includes('全'))wa=Object.values(A).flat();
-      body='<div class="words">'+t.words.map(w=>{
+      const list=dueWords(t.words||[],t);
+      body='<div class="words">'+list.map(o=>{
+        const w=o.w;
         const hit=wa.find(x=>x.word.toLowerCase()===w.toLowerCase());
         const src=hit&&hit.file?enc(hit.file):'';
-        return `<div class="word"><button class="sp" data-src="${hit&&hit.file?hit.file:''}" ${src?'':'disabled'}>▶</button><span class="txt"><span class="w">${w}</span><span class="c">${hit?hit.cn:''}</span></span>${src?`<audio preload="none" src="${src}"></audio>`:''}</div>`;
-      }).join('')+'</div>';
+        const e=memGet(w);
+        const due=e&&e.next&&e.next<=today();
+        const wrongTag=e&&e.no>0?`<span class="tag">错${e.no}次</span>`:'';
+        const dueTag=due?`<span class="tag">${e.lv===0?'错词重听':'该复习'}</span>`:'';
+        const marked=e&&e.markDay===today()?e.mark:'';
+        return `<div class="word ${due?'due':''}" data-word="${w}"><button class="sp" data-src="${hit&&hit.file?hit.file:''}" ${src?'':'disabled'}>▶</button><span class="txt"><span class="w">${w}</span><span class="c">${hit?hit.cn:''}</span>${wrongTag}${dueTag}</span><span class="fb"><button class="fb-yes ${marked==='ok'?'yes':''}" title="听写对了">✓</button><button class="fb-no ${marked==='no'?'no':''}" title="听写错了">✗</button></span>${src?`<audio preload="none" src="${src}"></audio>`:''}</div>`;
+      }).join('')+'</div><div class="memhint">点 ✓ 对 / ✗ 错，系统按遗忘曲线安排下次听写</div>';
     }else if(t.type==='reading'){
       body='';
     }else{
@@ -259,6 +322,16 @@ function render(){
   L.querySelectorAll('.recbtn').forEach(b=>{
     b.onclick=e=>{e.preventDefault();toggleRec(b)};
     b.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();toggleRec(b)},{passive:false});
+  });
+  // 听写勾叉反馈（点✓记对、点✗记错；同一天可反复改判，以最后一次为准）
+  L.querySelectorAll('.fb-yes,.fb-no').forEach(b=>{
+    const act=()=>{
+      const word=b.closest('.word').dataset.word;
+      memMark(word,b.classList.contains('fb-yes')?'ok':'no');
+      render();
+    };
+    b.onclick=e=>{e.preventDefault();e.stopPropagation();act()};
+    b.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();act()},{passive:false});
   });
   L.querySelectorAll('.chk').forEach(c=>c.onclick=()=>{
     let a=got(d.date),i=parseInt(c.dataset.i);
