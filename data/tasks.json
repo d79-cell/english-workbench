@@ -106,9 +106,8 @@
         },
         {
           "type": "reading",
-          "title": "Oxford Owl 免费电子书读 1 本短绘本",
-          "detail": "网址 oxfordowl.co.uk，读后说 3 句话大意",
-          "link": "https://www.oxfordowl.co.uk/",
+          "title": "读绘本 1 本（点下方链接在线看）",
+          "detail": "读后说 3 句话大意",
           "books": [
             {
               "folder": "L5_吵闹的郊游",
@@ -257,9 +256,8 @@
         },
         {
           "type": "review",
-          "title": "错词本全部过一遍",
-          "detail": "读绘本 1 本（Oxford Owl）",
-          "link": "https://www.oxfordowl.co.uk/"
+          "title": "错词本全部过一遍 + 绘本 1 本",
+          "detail": "错词本全部 + 读绘本 1 本"
         }
       ]
     },
@@ -324,14 +322,13 @@
         {
           "type": "words",
           "title": "听写 Unit 1 词 5 个 + 绘本 1 本",
-          "detail": "绘本见 Oxford Owl",
+          "detail": "听写词表 + 读绘本 1 本",
           "words": [
             "Bread",
             "Biscuit",
             "Healthy",
             "Problem"
           ],
-          "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
               "folder": "L5_喋喋不休的水龟",
@@ -407,7 +404,7 @@
         {
           "type": "words",
           "title": "复习错词 + 绘本 1 本",
-          "detail": "错词本 Unit 2 部分",
+          "detail": "错词本 Unit 2 部分 + 读绘本",
           "words": [
             "Flat",
             "Beginning",
@@ -415,7 +412,6 @@
             "Land",
             "Shop"
           ],
-          "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
               "folder": "L5_小火龙",
@@ -489,7 +485,7 @@
         {
           "type": "words",
           "title": "听写 Unit 3 词 5 个 + 绘本 1 本",
-          "detail": "绘本见 Oxford Owl",
+          "detail": "听写词表 + 读绘本 1 本",
           "words": [
             "Rabbit",
             "Key",
@@ -497,7 +493,6 @@
             "Tip",
             "Similar"
           ],
-          "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
               "folder": "L5_杰克的三明治",
@@ -535,7 +530,7 @@
         {
           "type": "words",
           "title": "错词本全过 + 绘本 1 本",
-          "detail": "Unit 1—3 错词",
+          "detail": "Unit 1—3 错词 + 读绘本",
           "words": [
             "Plan",
             "Openly",
@@ -543,7 +538,6 @@
             "Recycle",
             "Friendship"
           ],
-          "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
               "folder": "L5_球迷阿尔夫",
@@ -655,9 +649,8 @@
         },
         {
           "type": "reading",
-          "title": "Oxford Owl 绘本 1 本",
+          "title": "读绘本 1 本",
           "detail": "读后复述 3 句",
-          "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
               "folder": "L5_锁在门外",
@@ -695,13 +688,12 @@
         {
           "type": "words",
           "title": "复习错词 + 绘本 1 本",
-          "detail": "Unit 5 错词",
+          "detail": "Unit 5 错词 + 读绘本",
           "words": [
             "Fries",
             "Bright",
             "Shape"
           ],
-          "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
               "folder": "L7_小狗英雄",
@@ -775,16 +767,15 @@
         },
         {
           "type": "words",
-          "title": "错词本 Unit 5 部分复习",
-          "detail": "读绘本 1 本",
+          "title": "错词本 Unit 5 部分复习 + 绘本 1 本",
+          "detail": "错词本 Unit 5 + 读绘本",
           "words": [
             "Pet",
             "Danger",
             "Celebrate",
             "Hundred",
             "Pie"
-          ],
-          "link": "https://www.oxfordowl.co.uk/"
+          ]
         }
       ]
     },
@@ -816,8 +807,7 @@
         {
           "type": "reading",
           "title": "读绘本 1 本",
-          "detail": "Oxford Owl",
-          "link": "https://www.oxfordowl.co.uk/",
+          "detail": "读后说 3 句大意",
           "books": [
             {
               "folder": "L7_我才不要穿",
@@ -927,9 +917,8 @@
         },
         {
           "type": "reading",
-          "title": "绘本 1 本",
-          "detail": "Oxford Owl",
-          "link": "https://www.oxfordowl.co.uk/",
+          "title": "读绘本 1 本",
+          "detail": "读后说 3 句大意",
           "books": [
             {
               "folder": "L7_楼梯间怪兽",
@@ -1049,9 +1038,8 @@
         },
         {
           "type": "reading",
-          "title": "Oxford Owl 分级书连读 1 本",
+          "title": "分级绘本连读 1 本",
           "detail": "读后复述",
-          "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
               "folder": "L7_罗里失声了",
