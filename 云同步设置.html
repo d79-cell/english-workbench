@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英语工作台 · 云同步设置</title>
+<title>英语工作台 · 记忆同步</title>
 <style>
 :root{--bg:#fbfaf6;--card:#fff;--ink:#1e2a2e;--ink2:#4a5b60;--accent:#0e7c6b;--line:#e4e7e1;--warm:#b5651d}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -16,84 +16,105 @@ h1{font-size:20px;margin-bottom:6px}
 .step{font-size:14px;margin:8px 0}
 a{color:var(--accent)}
 input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:14px;margin:8px 0;font-family:inherit}
-button{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:11px 20px;font-size:14px;cursor:pointer;font-family:inherit}
+button{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:11px 20px;font-size:14px;cursor:pointer;font-family:inherit;margin-right:6px}
+button.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
 button:disabled{opacity:.5}
 .msg{font-size:13px;margin-top:10px;white-space:pre-wrap;word-break:break-all}
 .ok{color:#1a8a5a}.err{color:#c0392b}
-textarea{width:100%;height:80px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:12px;margin-top:8px;font-family:inherit}
+textarea{width:100%;height:100px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:12px;margin-top:8px;font-family:inherit;word-break:break-all}
+code{background:#f0f3f1;padding:2px 6px;border-radius:5px;font-size:12px;word-break:break-all}
+.badge{display:inline-block;background:var(--accent);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>英语工作台 · 云同步设置</h1>
-  <div class="sub">设置一次，电脑和手机共用同一份听写记忆，换设备、清浏览器都不丢。</div>
+  <h1>英语工作台 · 记忆同步</h1>
+  <div class="sub">让电脑和手机用同一份听写记忆。本地记录已自动存成后台文件；这里是两端互传的办法。</div>
 
   <div class="card">
-    <h2>第 1 步：激活 kvdb 存储空间（只需收一封邮件）</h2>
-    <div class="step">① 打开 <a href="https://kvdb.io/login" target="_blank">https://kvdb.io/login</a></div>
-    <div class="step">② 填你常用的邮箱，点 Login → 去邮箱收验证邮件 → 点里面的链接激活。</div>
-    <div class="step">③ 激活后把你的 <b>存储空间 ID</b>（一串字母数字）填到下面。已建好的一个空间 ID 是 <code>EWpFGNrxSKdixihJ7cD9o2</code>，若你用自己的邮箱激活后它归你，可直接用。</div>
-  </div>
-
-  <div class="card">
-    <h2>第 2 步：填入存储空间 ID</h2>
-    <input id="bid" type="text" placeholder="例如 EWpFGNrxSKdixihJ7cD9o2" autocomplete="off">
-    <button id="save">保存并测试连接</button>
-    <div class="msg" id="msg"></div>
-  </div>
-
-  <div class="card">
-    <h2>第 3 步：把配置放到手机上</h2>
-    <div class="step">保存成功后会生成一段 <b>同步配置</b>。发到微信，在手机浏览器打开工作台 → 点顶部「☁ 云同步」→ 粘贴导入。</div>
-    <textarea id="cfgout" readonly placeholder="保存成功后，同步配置会出现在这里"></textarea>
-  </div>
-
-  <div class="card">
-    <h2>已有配置？直接导入</h2>
-    <textarea id="cfgin" placeholder="粘贴同步配置"></textarea>
-    <button id="import">导入配置</button>
+    <h2>方法一：记忆码互传 <span class="badge">不用注册，推荐</span></h2>
+    <div class="step"><b>在电脑导出：</b>点下面「导出记忆码」→ 复制弹出的那串码 → 发到微信收藏或传给手机。</div>
+    <div class="step"><b>在手机导入：</b>手机打开本工作台 → 点顶部「☁ 云同步」→ 把码粘到下面「导入」框 → 点导入。</div>
+    <div class="step" style="color:var(--ink2);font-size:12.5px">反过来也一样：手机听写后从手机导出、发回电脑导入即可。建议每天听写完导一次。</div>
+    <button id="export">导出记忆码</button>
+    <textarea id="codeout" readonly placeholder="点导出后，记忆码出现在这里（长按全选复制）"></textarea>
+    <div class="msg" id="msg1"></div>
+    <div style="margin-top:14px;font-size:14px"><b>导入记忆码：</b></div>
+    <textarea id="codein" placeholder="把另一台设备发来的记忆码粘贴到这里"></textarea>
+    <button id="doImport" class="ghost">导入并合并</button>
     <div class="msg" id="msg2"></div>
+  </div>
+
+  <div class="card">
+    <h2>方法二：自动云同步 <span class="badge" style="background:#9aa5a2">可选</span></h2>
+    <div class="step" style="color:var(--ink2)">如果你有能正常收海外邮件的邮箱，可以用 kvdb.io 做自动同步。在 <a href="https://kvdb.io/login" target="_blank">kvdb.io/login</a> 用邮箱登录收验证邮件激活，把存储空间 ID 填下方保存，再把生成的同步配置发到手机导入。</div>
+    <input id="bid" type="text" placeholder="kvdb 存储空间 ID">
+    <button id="save">保存并测试</button>
+    <div class="msg" id="msg3"></div>
+    <textarea id="cfgout" readonly placeholder="同步配置生成在这里"></textarea>
   </div>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
+const MEM_KEY='engwb_memory_v1';
 const BASE='https://kvdb.io/';
-const KEY='engwb_memory';
+const CKEY='engwb_memory';
+function getMem(){try{return JSON.parse(localStorage.getItem(MEM_KEY)||'{}')}catch(e){return {}}}
+function setMem(m){
+  localStorage.setItem(MEM_KEY,JSON.stringify(m));
+  if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
+    try{fetch('/api/memory',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)}).catch(()=>{})}catch(e){}
+  }
+}
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function unb64(s){return decodeURIComponent(escape(atob(s)))}
 
-function cfgText(bid){return 'CLOUDSYNC:'+btoa(unescape(encodeURIComponent(JSON.stringify({provider:'kvdb',bid:bid}))))}
+// 导出：带前缀，方便识别
+$('export').onclick=()=>{
+  const m=getMem();
+  if(!Object.keys(m).length){$('msg1').innerHTML='<span class="err">当前还没有听写记录，先听写几个词再导出。</span>';return}
+  const code='ENGMEM:'+b64(JSON.stringify(m));
+  $('codeout').value=code;
+  $('codeout').select();
+  try{document.execCommand('copy');$('msg1').innerHTML='<span class="ok">已生成并复制记忆码（'+Object.keys(m).length+'个词），发到手机即可。</span>'}
+  catch(e){$('msg1').innerHTML='<span class="ok">已生成记忆码，长按全选复制。</span>'}
+};
 
-async function saveCfg(){
-  const bid=$('bid').value.trim();
-  if(!bid){$('msg').innerHTML='<span class="err">请先填存储空间 ID</span>';return}
-  $('save').disabled=true;$('msg').textContent='正在测试连接…';
+// 导入：按词合并，谁的记录更新用谁
+$('doImport').onclick=()=>{
+  const s=$('codein').value.trim();
+  if(!s.startsWith('ENGMEM:')){$('msg2').innerHTML='<span class="err">记忆码格式不对，应以 ENGMEM: 开头</span>';return}
   try{
-    let init={};
-    try{init=JSON.parse(localStorage.getItem('engwb_memory_v1')||'{}')}catch(e){}
-    const r=await fetch(BASE+bid+'/'+KEY,{method:'PUT',headers:{'Content-Type':'text/plain'},body:JSON.stringify(init)});
-    const txt=await r.text();
-    if(!r.ok||/not verified|not found/i.test(txt))throw new Error('空间未激活或ID不对：'+txt.slice(0,60));
+    const incoming=JSON.parse(unb64(s.slice(7)));
+    if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))throw new Error('内容不是记忆数据');
+    const cur=getMem();let n=0;
+    Object.keys(incoming).forEach(k=>{
+      const a=cur[k],b=incoming[k];
+      // 用 last 日期较新的那条
+      if(!a||(b.last||'')>(a.last||'')){cur[k]=b;n++}
+    });
+    setMem(cur);
+    $('msg2').innerHTML='<span class="ok">导入成功！更新了 '+n+' 个词，回到工作台即可看到。</span>';
+  }catch(e){$('msg2').innerHTML='<span class="err">导入失败：'+e.message+'</span>'}
+};
+
+// kvdb 可选自动同步
+function cfgText(bid){return 'CLOUDSYNC:'+b64(JSON.stringify({provider:'kvdb',bid:bid}))}
+$('save').onclick=async()=>{
+  const bid=$('bid').value.trim();
+  if(!bid){$('msg3').innerHTML='<span class="err">请先填存储空间 ID</span>';return}
+  $('save').disabled=true;$('msg3').textContent='测试中…';
+  try{
+    const r=await fetch(BASE+bid+'/'+CKEY,{method:'PUT',headers:{'Content-Type':'text/plain'},body:JSON.stringify(getMem())});
+    const t=await r.text();
+    if(!r.ok||/not verified|not found/i.test(t))throw new Error(t.slice(0,60));
     localStorage.setItem('engwb_cloud_cfg',JSON.stringify({provider:'kvdb',bid:bid}));
     $('cfgout').value=cfgText(bid);
-    $('msg').innerHTML='<span class="ok">连接成功！已把当前记忆存到云端。</span>';
-  }catch(e){
-    $('msg').innerHTML='<span class="err">'+e.message+'</span>';
-  }
+    $('msg3').innerHTML='<span class="ok">连接成功！配置已生成，发到手机导入即可自动同步。</span>';
+  }catch(e){$('msg3').innerHTML='<span class="err">'+e.message+'</span>'}
   $('save').disabled=false;
-}
-
-function doImport(){
-  const s=$('cfgin').value.trim();
-  if(!s.startsWith('CLOUDSYNC:')){$('msg2').innerHTML='<span class="err">配置格式不对</span>';return}
-  try{
-    const cfg=JSON.parse(decodeURIComponent(escape(atob(s.slice(10)))));
-    if(!cfg.bid)throw new Error('缺字段');
-    localStorage.setItem('engwb_cloud_cfg',JSON.stringify(cfg));
-    $('msg2').innerHTML='<span class="ok">导入成功！回到工作台即可自动同步。</span>';
-  }catch(e){$('msg2').innerHTML='<span class="err">导入失败：'+e.message+'</span>'}
-}
-$('save').onclick=saveCfg;
-$('import').onclick=doImport;
+};
 </script>
 </body>
 </html>
