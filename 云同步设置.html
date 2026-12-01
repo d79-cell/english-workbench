@@ -20,7 +20,7 @@ button{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:11
 button:disabled{opacity:.5}
 .msg{font-size:13px;margin-top:10px;white-space:pre-wrap;word-break:break-all}
 .ok{color:#1a8a5a}.err{color:#c0392b}
-code{background:#f0f3f1;padding:2px 6px;border-radius:5px;font-size:12px;word-break:break-all}
+textarea{width:100%;height:80px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:12px;margin-top:8px;font-family:inherit}
 </style>
 </head>
 <body>
@@ -29,28 +29,28 @@ code{background:#f0f3f1;padding:2px 6px;border-radius:5px;font-size:12px;word-br
   <div class="sub">设置一次，电脑和手机共用同一份听写记忆，换设备、清浏览器都不丢。</div>
 
   <div class="card">
-    <h2>第 1 步：注册一个免费 JSONBin 账号</h2>
-    <div class="step">打开 <a href="https://jsonbin.io/login" target="_blank">https://jsonbin.io/login</a> 用邮箱注册（免费，无需信用卡）。</div>
-    <div class="step">登录后进入 <a href="https://jsonbin.io/api-keys" target="_blank">API Keys</a> 页面，复制那串 <b>Master Key</b>（很长的一串）。</div>
+    <h2>第 1 步：激活 kvdb 存储空间（只需收一封邮件）</h2>
+    <div class="step">① 打开 <a href="https://kvdb.io/login" target="_blank">https://kvdb.io/login</a></div>
+    <div class="step">② 填你常用的邮箱，点 Login → 去邮箱收验证邮件 → 点里面的链接激活。</div>
+    <div class="step">③ 激活后把你的 <b>存储空间 ID</b>（一串字母数字）填到下面。已建好的一个空间 ID 是 <code>EWpFGNrxSKdixihJ7cD9o2</code>，若你用自己的邮箱激活后它归你，可直接用。</div>
   </div>
 
   <div class="card">
-    <h2>第 2 步：粘贴 Master Key，创建记忆 bin</h2>
-    <input id="key" type="text" placeholder="把 Master Key 粘贴到这里" autocomplete="off">
-    <button id="setup">创建记忆空间并保存</button>
+    <h2>第 2 步：填入存储空间 ID</h2>
+    <input id="bid" type="text" placeholder="例如 EWpFGNrxSKdixihJ7cD9o2" autocomplete="off">
+    <button id="save">保存并测试连接</button>
     <div class="msg" id="msg"></div>
   </div>
 
   <div class="card">
     <h2>第 3 步：把配置放到手机上</h2>
-    <div class="step">创建成功后会得到一个 <b>同步配置</b>（一小段文字）。</div>
-    <div class="step">把这段配置发到微信/QQ，在手机浏览器打开工作台后，从菜单「云同步设置」粘贴进去即可。</div>
-    <textarea id="cfgout" readonly style="width:100%;height:90px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:12px;margin-top:8px" placeholder="创建成功后，同步配置会出现在这里"></textarea>
+    <div class="step">保存成功后会生成一段 <b>同步配置</b>。发到微信，在手机浏览器打开工作台 → 点顶部「☁ 云同步」→ 粘贴导入。</div>
+    <textarea id="cfgout" readonly placeholder="保存成功后，同步配置会出现在这里"></textarea>
   </div>
 
   <div class="card">
     <h2>已有配置？直接导入</h2>
-    <textarea id="cfgin" style="width:100%;height:70px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:12px" placeholder="粘贴同步配置"></textarea>
+    <textarea id="cfgin" placeholder="粘贴同步配置"></textarea>
     <button id="import">导入配置</button>
     <div class="msg" id="msg2"></div>
   </div>
@@ -58,32 +58,28 @@ code{background:#f0f3f1;padding:2px 6px;border-radius:5px;font-size:12px;word-br
 
 <script>
 const $=id=>document.getElementById(id);
-const API='https://api.jsonbin.io/v3/b';
+const BASE='https://kvdb.io/';
+const KEY='engwb_memory';
 
-async function setup(){
-  const key=$('key').value.trim();
-  if(!key){$('msg').innerHTML='<span class="err">请先粘贴 Master Key</span>';return}
-  $('setup').disabled=true;
-  $('msg').textContent='正在创建记忆空间…';
+function cfgText(bid){return 'CLOUDSYNC:'+btoa(unescape(encodeURIComponent(JSON.stringify({provider:'kvdb',bid:bid}))))}
+
+async function saveCfg(){
+  const bid=$('bid').value.trim();
+  if(!bid){$('msg').innerHTML='<span class="err">请先填存储空间 ID</span>';return}
+  $('save').disabled=true;$('msg').textContent='正在测试连接…';
   try{
-    // 读本地已有记忆作为初始值
     let init={};
     try{init=JSON.parse(localStorage.getItem('engwb_memory_v1')||'{}')}catch(e){}
-    const r=await fetch(API,{
-      method:'POST',
-      headers:{'Content-Type':'application/json','X-Master-Key':key,'X-Bin-Name':'english-workbench-memory'},
-      body:JSON.stringify(init)
-    });
-    const j=await r.json();
-    if(!r.ok||!j.id)throw new Error(j.message||('HTTP '+r.status));
-    const cfg={binId:j.id,key:key};
-    localStorage.setItem('engwb_cloud_cfg',JSON.stringify(cfg));
-    $('cfgout').value='CLOUDSYNC:'+btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));
-    $('msg').innerHTML='<span class="ok">创建成功！记忆空间 ID：'+j.id+'</span>';
+    const r=await fetch(BASE+bid+'/'+KEY,{method:'PUT',headers:{'Content-Type':'text/plain'},body:JSON.stringify(init)});
+    const txt=await r.text();
+    if(!r.ok||/not verified|not found/i.test(txt))throw new Error('空间未激活或ID不对：'+txt.slice(0,60));
+    localStorage.setItem('engwb_cloud_cfg',JSON.stringify({provider:'kvdb',bid:bid}));
+    $('cfgout').value=cfgText(bid);
+    $('msg').innerHTML='<span class="ok">连接成功！已把当前记忆存到云端。</span>';
   }catch(e){
-    $('msg').innerHTML='<span class="err">失败：'+e.message+'</span>';
+    $('msg').innerHTML='<span class="err">'+e.message+'</span>';
   }
-  $('setup').disabled=false;
+  $('save').disabled=false;
 }
 
 function doImport(){
@@ -91,14 +87,12 @@ function doImport(){
   if(!s.startsWith('CLOUDSYNC:')){$('msg2').innerHTML='<span class="err">配置格式不对</span>';return}
   try{
     const cfg=JSON.parse(decodeURIComponent(escape(atob(s.slice(10)))));
-    if(!cfg.binId||!cfg.key)throw new Error('缺字段');
+    if(!cfg.bid)throw new Error('缺字段');
     localStorage.setItem('engwb_cloud_cfg',JSON.stringify(cfg));
     $('msg2').innerHTML='<span class="ok">导入成功！回到工作台即可自动同步。</span>';
-  }catch(e){
-    $('msg2').innerHTML='<span class="err">导入失败：'+e.message+'</span>';
-  }
+  }catch(e){$('msg2').innerHTML='<span class="err">导入失败：'+e.message+'</span>'}
 }
-$('setup').onclick=setup;
+$('save').onclick=saveCfg;
 $('import').onclick=doImport;
 </script>
 </body>
