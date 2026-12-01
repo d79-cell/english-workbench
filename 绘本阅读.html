@@ -10,46 +10,68 @@
 :root{--bg:#1a1a1a;--bar:#222;--ink:#fff;--accent:#0e7c6b}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC",sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-.bar{background:var(--bar);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:flex;align-items:center;gap:10px;flex-shrink:0;z-index:10}
-.bar .back{background:none;border:0;color:#fff;font-size:20px;padding:4px 8px;cursor:pointer}
+.bar{background:var(--bar);padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;display:flex;align-items:center;gap:8px;flex-shrink:0;z-index:10}
+.bar .ib{background:none;border:0;color:#fff;font-size:20px;padding:4px 8px;cursor:pointer;min-width:36px}
 .bar .title{flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar .pg{font-size:12px;color:#aaa;min-width:56px;text-align:right}
+.bar .pg{font-size:12px;color:#aaa;min-width:50px;text-align:right}
 .stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;position:relative;touch-action:pan-x pinch-zoom}
 .stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
-.nav{background:var(--bar);padding:calc(10px + env(safe-area-inset-bottom,0px)) 14px 12px;display:flex;gap:10px;flex-shrink:0}
-.nav button{flex:1;background:#333;color:#fff;border:0;border-radius:10px;padding:13px;font-size:15px;font-family:inherit;min-height:46px}
+.nav{background:var(--bar);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.nav button{flex:1;background:#333;color:#fff;border:0;border-radius:10px;padding:12px 6px;font-size:14px;font-family:inherit;min-height:44px;white-space:nowrap}
 .nav button:active{background:var(--accent)}
 .nav button:disabled{opacity:.3}
-.hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:11px;color:#888;pointer-events:none}
+.nav .audio-btn{flex:2;background:#3a3}
+.hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;color:#888;pointer-events:none;opacity:.8}
+.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:14px;z-index:5;pointer-events:none}
+.loading.hide{display:none}
 </style>
 </head>
 <body>
 <div class="bar">
-  <button class="back" onclick="history.back()">‹</button>
+  <button class="ib" onclick="history.back()">‹</button>
   <div class="title" id="title">绘本</div>
   <div class="pg" id="pg">—</div>
+  <button class="ib" id="full" onclick="toggleFull()">⛶</button>
 </div>
 <div class="stage" id="stage">
   <img id="img" alt="绘本页">
-  <div class="hint">左右滑动翻页 · 双指放大</div>
+  <div class="loading" id="loading">加载中…</div>
+  <div class="hint">左右滑动翻页 · 点⛶全屏 · 双指放大</div>
 </div>
 <div class="nav">
   <button id="prev">‹ 上一页</button>
   <button id="next">下一页 ›</button>
+  <button class="audio-btn" id="audioBtn" onclick="toggleAudio()">▶ 听朗读</button>
 </div>
+<audio id="au" preload="none"></audio>
 <script>
 const q=new URLSearchParams(location.search);
 const book=q.get('book')||'';
 const total=parseInt(q.get('n')||'0');
 const name=q.get('name')||'绘本';
+const audio=q.get('audio')||'';
 document.getElementById('title').textContent=name;
-let cur=1;
+let cur=1, imgs=[], preloaded=0;
+
+// 预加载整本：一次性 new Image() 缓存所有页
+function preloadAll(){
+  for(let i=1;i<=total;i++){
+    const im=new Image();
+    im.src='绘本图片/'+book+'/p'+String(i).padStart(2,'0')+'.jpg';
+    imgs[i]=im;
+    im.onload=()=>{preloaded++;if(preloaded>=total)document.getElementById('loading').classList.add('hide')};
+    im.onerror=()=>{preloaded++;if(preloaded>=total)document.getElementById('loading').classList.add('hide')};
+  }
+  if(total===0)document.getElementById('loading').classList.add('hide');
+}
+
 const img=document.getElementById('img');
 const stage=document.getElementById('stage');
 function show(n){
   if(n<1||n>total)return;
   cur=n;
-  img.src='绘本图片/'+book+'/p'+String(n).padStart(2,'0')+'.jpg';
+  if(imgs[n]&&imgs[n].complete)img.src=imgs[n].src;
+  else img.src='绘本图片/'+book+'/p'+String(n).padStart(2,'0')+'.jpg';
   document.getElementById('pg').textContent=n+' / '+total;
   document.getElementById('prev').disabled=n===1;
   document.getElementById('next').disabled=n===total;
@@ -57,17 +79,39 @@ function show(n){
 }
 document.getElementById('prev').onclick=()=>show(cur-1);
 document.getElementById('next').onclick=()=>show(cur+1);
-// 触摸滑动翻页
+
+// 触摸滑动
 let sx=0,sy=0;
 stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 stage.addEventListener('touchend',e=>{
   const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
-  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){show(dx<0?cur+1:cur-1)}
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)show(dx<0?cur+1:cur-1);
 },{passive:true});
-// 键盘（电脑）
 document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+// 全屏
+function toggleFull(){
+  const el=document.documentElement;
+  if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)}
+  else{(document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document)}
+}
+document.addEventListener('fullscreenchange',()=>{document.getElementById('full').textContent=document.fullscreenElement?'⤢':'⛶'});
+
+// 音频
+const au=document.getElementById('au');
+const ab=document.getElementById('audioBtn');
+if(audio){au.src=audio.split('/').map(encodeURIComponent).join('/');au.preload='auto'}
+else{ab.style.display='none'}
+function toggleAudio(){
+  if(au.paused){const p=au.play();if(p&&p.catch)p.catch(()=>{ab.textContent='点两次播放';setTimeout(()=>ab.textContent='▶ 听朗读',1800)})}
+  else au.pause();
+}
+au.onplay=()=>ab.textContent='⏸ 暂停';
+au.onpause=()=>ab.textContent='▶ 听朗读';
+au.onended=()=>ab.textContent='↻ 再听';
+
+preloadAll();
 if(total>0)show(1);
-else document.getElementById('pg').textContent='无页面';
 </script>
 </body>
 </html>
