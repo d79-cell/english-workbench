@@ -111,16 +111,10 @@
           "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
-              "folder": "L5_小火龙",
+              "folder": "L5_吵闹的郊游",
               "pages": 35,
-              "audio": "绘本/L5_小火龙.mp3",
-              "name": "小火龙"
-            },
-            {
-              "folder": "L5_喋喋不休的水龟",
-              "pages": 35,
-              "audio": "绘本/L5_喋喋不休的水龟.mp3",
-              "name": "喋喋不休的水龟"
+              "audio": "绘本/L5_吵闹的郊游.mp3",
+              "name": "吵闹的郊游"
             }
           ]
         }
@@ -340,16 +334,10 @@
           "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
-              "folder": "L5_杰克的三明治",
+              "folder": "L5_喋喋不休的水龟",
               "pages": 35,
-              "audio": "绘本/L5_杰克的三明治.mp3",
-              "name": "杰克的三明治"
-            },
-            {
-              "folder": "L5_锁在门外",
-              "pages": 34,
-              "audio": "绘本/L5_锁在门外.mp3",
-              "name": "锁在门外"
+              "audio": "绘本/L5_喋喋不休的水龟.mp3",
+              "name": "喋喋不休的水龟"
             }
           ]
         }
@@ -430,16 +418,10 @@
           "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
-              "folder": "L5_吵闹的郊游",
+              "folder": "L5_小火龙",
               "pages": 35,
-              "audio": "绘本/L5_吵闹的郊游.mp3",
-              "name": "吵闹的郊游"
-            },
-            {
-              "folder": "L5_球迷阿尔夫",
-              "pages": 35,
-              "audio": "绘本/L5_球迷阿尔夫.mp3",
-              "name": "球迷阿尔夫"
+              "audio": "绘本/L5_小火龙.mp3",
+              "name": "小火龙"
             }
           ]
         }
@@ -518,16 +500,10 @@
           "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
-              "folder": "L7_小狗英雄",
-              "pages": 36,
-              "audio": "绘本/L7_小狗英雄.mp3",
-              "name": "小狗英雄"
-            },
-            {
-              "folder": "L7_我才不要穿",
-              "pages": 36,
-              "audio": "绘本/L7_我才不要穿.mp3",
-              "name": "我才不要穿"
+              "folder": "L5_杰克的三明治",
+              "pages": 35,
+              "audio": "绘本/L5_杰克的三明治.mp3",
+              "name": "杰克的三明治"
             }
           ]
         }
@@ -570,16 +546,10 @@
           "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
-              "folder": "L7_楼梯间怪兽",
-              "pages": 36,
-              "audio": "绘本/L7_楼梯间怪兽.mp3",
-              "name": "楼梯间怪兽"
-            },
-            {
-              "folder": "L7_罗里失声了",
-              "pages": 36,
-              "audio": "绘本/L7_罗里失声了.mp3",
-              "name": "罗里失声了"
+              "folder": "L5_球迷阿尔夫",
+              "pages": 35,
+              "audio": "绘本/L5_球迷阿尔夫.mp3",
+              "name": "球迷阿尔夫"
             }
           ]
         }
@@ -690,16 +660,10 @@
           "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
-              "folder": "L7_蟾蜍拼命游",
-              "pages": 36,
-              "audio": "绘本/L7_蟾蜍拼命游.mp3",
-              "name": "蟾蜍拼命游"
-            },
-            {
-              "folder": "L7_鲨鱼小羞",
-              "pages": 35,
-              "audio": "绘本/L7_鲨鱼小羞.mp3",
-              "name": "鲨鱼小羞"
+              "folder": "L5_锁在门外",
+              "pages": 34,
+              "audio": "绘本/L5_锁在门外.mp3",
+              "name": "锁在门外"
             }
           ]
         }
@@ -740,16 +704,10 @@
           "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
-              "folder": "L5_小火龙",
-              "pages": 35,
-              "audio": "绘本/L5_小火龙.mp3",
-              "name": "小火龙"
-            },
-            {
-              "folder": "L5_喋喋不休的水龟",
-              "pages": 35,
-              "audio": "绘本/L5_喋喋不休的水龟.mp3",
-              "name": "喋喋不休的水龟"
+              "folder": "L7_小狗英雄",
+              "pages": 34,
+              "audio": "绘本/L7_小狗英雄.mp3",
+              "name": "小狗英雄"
             }
           ]
         }
@@ -862,16 +820,10 @@
           "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
-              "folder": "L5_杰克的三明治",
+              "folder": "L7_我才不要穿",
               "pages": 35,
-              "audio": "绘本/L5_杰克的三明治.mp3",
-              "name": "杰克的三明治"
-            },
-            {
-              "folder": "L5_锁在门外",
-              "pages": 34,
-              "audio": "绘本/L5_锁在门外.mp3",
-              "name": "锁在门外"
+              "audio": "绘本/L7_我才不要穿.mp3",
+              "name": "我才不要穿"
             }
           ]
         }
@@ -980,16 +932,10 @@
           "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
-              "folder": "L5_吵闹的郊游",
-              "pages": 35,
-              "audio": "绘本/L5_吵闹的郊游.mp3",
-              "name": "吵闹的郊游"
-            },
-            {
-              "folder": "L5_球迷阿尔夫",
-              "pages": 35,
-              "audio": "绘本/L5_球迷阿尔夫.mp3",
-              "name": "球迷阿尔夫"
+              "folder": "L7_楼梯间怪兽",
+              "pages": 34,
+              "audio": "绘本/L7_楼梯间怪兽.mp3",
+              "name": "楼梯间怪兽"
             }
           ]
         }
@@ -1108,16 +1054,10 @@
           "link": "https://www.oxfordowl.co.uk/",
           "books": [
             {
-              "folder": "L7_小狗英雄",
-              "pages": 36,
-              "audio": "绘本/L7_小狗英雄.mp3",
-              "name": "小狗英雄"
-            },
-            {
-              "folder": "L7_我才不要穿",
-              "pages": 36,
-              "audio": "绘本/L7_我才不要穿.mp3",
-              "name": "我才不要穿"
+              "folder": "L7_罗里失声了",
+              "pages": 35,
+              "audio": "绘本/L7_罗里失声了.mp3",
+              "name": "罗里失声了"
             }
           ]
         }
