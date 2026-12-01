@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英语工作台 · 云同步设置</title>
+<style>
+:root{--bg:#fbfaf6;--card:#fff;--ink:#1e2a2e;--ink2:#4a5b60;--accent:#0e7c6b;--line:#e4e7e1;--warm:#b5651d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC",sans-serif;line-height:1.7;padding:20px}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:20px;margin-bottom:6px}
+.sub{font-size:13px;color:var(--ink2);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.card h2{font-size:15px;margin-bottom:10px;color:var(--accent)}
+.step{font-size:14px;margin:8px 0}
+a{color:var(--accent)}
+input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:14px;margin:8px 0;font-family:inherit}
+button{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:11px 20px;font-size:14px;cursor:pointer;font-family:inherit}
+button:disabled{opacity:.5}
+.msg{font-size:13px;margin-top:10px;white-space:pre-wrap;word-break:break-all}
+.ok{color:#1a8a5a}.err{color:#c0392b}
+code{background:#f0f3f1;padding:2px 6px;border-radius:5px;font-size:12px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>英语工作台 · 云同步设置</h1>
+  <div class="sub">设置一次，电脑和手机共用同一份听写记忆，换设备、清浏览器都不丢。</div>
+
+  <div class="card">
+    <h2>第 1 步：注册一个免费 JSONBin 账号</h2>
+    <div class="step">打开 <a href="https://jsonbin.io/login" target="_blank">https://jsonbin.io/login</a> 用邮箱注册（免费，无需信用卡）。</div>
+    <div class="step">登录后进入 <a href="https://jsonbin.io/api-keys" target="_blank">API Keys</a> 页面，复制那串 <b>Master Key</b>（很长的一串）。</div>
+  </div>
+
+  <div class="card">
+    <h2>第 2 步：粘贴 Master Key，创建记忆 bin</h2>
+    <input id="key" type="text" placeholder="把 Master Key 粘贴到这里" autocomplete="off">
+    <button id="setup">创建记忆空间并保存</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>第 3 步：把配置放到手机上</h2>
+    <div class="step">创建成功后会得到一个 <b>同步配置</b>（一小段文字）。</div>
+    <div class="step">把这段配置发到微信/QQ，在手机浏览器打开工作台后，从菜单「云同步设置」粘贴进去即可。</div>
+    <textarea id="cfgout" readonly style="width:100%;height:90px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:12px;margin-top:8px" placeholder="创建成功后，同步配置会出现在这里"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>已有配置？直接导入</h2>
+    <textarea id="cfgin" style="width:100%;height:70px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:12px" placeholder="粘贴同步配置"></textarea>
+    <button id="import">导入配置</button>
+    <div class="msg" id="msg2"></div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const API='https://api.jsonbin.io/v3/b';
+
+async function setup(){
+  const key=$('key').value.trim();
+  if(!key){$('msg').innerHTML='<span class="err">请先粘贴 Master Key</span>';return}
+  $('setup').disabled=true;
+  $('msg').textContent='正在创建记忆空间…';
+  try{
+    // 读本地已有记忆作为初始值
+    let init={};
+    try{init=JSON.parse(localStorage.getItem('engwb_memory_v1')||'{}')}catch(e){}
+    const r=await fetch(API,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-Master-Key':key,'X-Bin-Name':'english-workbench-memory'},
+      body:JSON.stringify(init)
+    });
+    const j=await r.json();
+    if(!r.ok||!j.id)throw new Error(j.message||('HTTP '+r.status));
+    const cfg={binId:j.id,key:key};
+    localStorage.setItem('engwb_cloud_cfg',JSON.stringify(cfg));
+    $('cfgout').value='CLOUDSYNC:'+btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));
+    $('msg').innerHTML='<span class="ok">创建成功！记忆空间 ID：'+j.id+'</span>';
+  }catch(e){
+    $('msg').innerHTML='<span class="err">失败：'+e.message+'</span>';
+  }
+  $('setup').disabled=false;
+}
+
+function doImport(){
+  const s=$('cfgin').value.trim();
+  if(!s.startsWith('CLOUDSYNC:')){$('msg2').innerHTML='<span class="err">配置格式不对</span>';return}
+  try{
+    const cfg=JSON.parse(decodeURIComponent(escape(atob(s.slice(10)))));
+    if(!cfg.binId||!cfg.key)throw new Error('缺字段');
+    localStorage.setItem('engwb_cloud_cfg',JSON.stringify(cfg));
+    $('msg2').innerHTML='<span class="ok">导入成功！回到工作台即可自动同步。</span>';
+  }catch(e){
+    $('msg2').innerHTML='<span class="err">导入失败：'+e.message+'</span>';
+  }
+}
+$('setup').onclick=setup;
+$('import').onclick=doImport;
+</script>
+</body>
+</html>
