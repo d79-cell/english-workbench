@@ -301,12 +301,15 @@ function render(){
     }else if(t.type==='grammar'){
       body=`<details class="ex"><summary>看答案示例（先自己说）</summary><div class="inner"><ul>${(t.examples||[]).map(x=>'<li>'+x+'</li>').join('')}</ul>${t.point?'<div class="point">要点：'+t.point+'</div>':''}</div></details>`;
     }else if(t.type==='words'){
+      // 全词库查找：复习词可能来自其它单元，必须能找到音频和汉译
       let wa=A[d.unit]||[];
-      if(!wa.length||d.unit.includes('-')||d.unit.includes('全'))wa=Object.values(A).flat();
+      const allWa=Object.values(A).flat();
+      if(!wa.length||d.unit.includes('-')||d.unit.includes('全'))wa=allWa;
       const list=dueWords(t.words||[],t);
       body='<div class="words">'+list.map(o=>{
         const w=o.w;
-        const hit=wa.find(x=>x.word.toLowerCase()===w.toLowerCase());
+        let hit=wa.find(x=>x.word.toLowerCase()===w.toLowerCase());
+        if(!hit)hit=allWa.find(x=>x.word.toLowerCase()===w.toLowerCase()); // 复习词跨单元兜底
         const src=hit&&hit.file?enc(hit.file):'';
         const e=memGet(w);
         const due=e&&e.next&&e.next<=today();
