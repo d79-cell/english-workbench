@@ -1,1157 +1,3062 @@
 {
-  "meta": {
-    "title": "五年级英语每日工作台",
-    "term": "外研版三起点五年级上册 · 2026新版",
-    "start": "2026-11-26",
-    "end": "2026-12-25",
-    "note": "每天三段：① 听音跟读录音 8′　② 语法造句 12′　③ 词汇阅读 10′"
-  },
-  "days": [
+ "meta": {
+  "title": "五年级英语每日工作台",
+  "term": "外研版三起点五年级上册 · 2026新版",
+  "start": "2026-12-05",
+  "end": "2027-01-20",
+  "note": "每天四练：① 跟读课文 ② 语法练习(20题) ③ 句子仿写 ④ 单词听写"
+ },
+ "days": [
+  {
+   "date": "2026-12-05",
+   "week": "周六",
+   "unit": "Unit 5",
+   "phase": "第1周·每日四练",
+   "tasks": [
     {
-      "date": "2026-11-26",
-      "week": "四",
-      "unit": "Unit 4",
-      "phase": "第1周·Unit4扎实化",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 4 Start up 音频（课本第40页 Lingling's basketball test）",
-          "detail": "盲听 2 遍＋跟读 3 句录音",
-          "src": "音频/019-Unit 4_1 Start up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "认句型：What's Lingling going to do?",
-          "detail": "→ 仿 1 句 → 自造 1 句",
-          "examples": [
-            "What's Lingling going to do?（原句）",
-            "What are you going to do this weekend?（仿写）",
-            "What is your father going to do tomorrow?（自造）"
-          ],
-          "point": "be going to + 动词原形：打算做某事"
-        },
-        {
-          "type": "words",
-          "title": "听写 Unit 4 词表前 5 个",
-          "detail": "先听读音，再默写，最后对照",
-          "words": [
-            "Goal",
-            "Drink",
-            "Healthily",
-            "Exercise",
-            "Survey"
-          ]
-        }
-      ]
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/025-Unit 5_1 Start up_1 Read and answer.mp3"
     },
     {
-      "date": "2026-11-27",
-      "week": "五",
-      "unit": "Unit 4",
-      "phase": "第1周·Unit4扎实化",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 4 Speed up 课文《A word on the desk》音频",
-          "detail": "跟读开头 3 句",
-          "src": "音频/020-Unit 4_2 Speed up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "I'm going to... → 换个动作仿写",
-          "detail": "→ 写自己今天打算做的事 1 句",
-          "examples": [
-            "I'm going to work harder at English.（原句）",
-            "I'm going to read more books.（仿写）",
-            "I'm going to help my mum this evening.（自造）"
-          ],
-          "point": "be going to 后接动词原形"
-        },
-        {
-          "type": "words",
-          "title": "听写 Unit 4 词表 5 个",
-          "detail": "先听读音，再默写，最后对照",
-          "words": [
-            "Top",
-            "Test",
-            "October",
-            "Complete",
-            "Sentence"
-          ]
-        }
-      ]
+     "type": "grammarquiz",
+     "title": "语法练习 · 第1天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ]
     },
     {
-      "date": "2026-11-28",
-      "week": "六",
-      "unit": "Unit 4",
-      "phase": "第1周·Unit4扎实化",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 4 In focus 页音频",
-          "detail": "重点跟读 going to 的句子，录音 3 句",
-          "src": "音频/019-Unit 4_1 Start up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "What are you going to do this weekend?",
-          "detail": "自问自答 3 组",
-          "examples": [
-            "What are you going to do this weekend? — I'm going to play football.",
-            "What are you going to do tomorrow? — I'm going to visit my grandma.",
-            "What are you going to do after school? — I'm going to do my homework."
-          ],
-          "point": "问句 What are you going to do...? 答句 I'm going to..."
-        },
-        {
-          "type": "reading",
-          "title": "读绘本 1 本（点下方链接在线看）",
-          "detail": "读后说 3 句话大意",
-          "books": [
-            {
-              "folder": "L5_吵闹的郊游",
-              "pages": 35,
-              "audio": "绘本/L5_吵闹的郊游.mp3",
-              "name": "吵闹的郊游"
-            }
-          ]
-        }
-      ]
+     "type": "grammar",
+     "title": "认句型：What's Lingling going to do?",
+     "detail": "→ 仿 1 句 → 自造 1 句",
+     "examples": [
+      "What's Lingling going to do?（原句）",
+      "What are you going to do this weekend?（仿写）",
+      "What is your father going to do tomorrow?（自造）"
+     ],
+     "point": "be going to + 动词原形：打算做某事"
     },
     {
-      "date": "2026-11-29",
-      "week": "日",
-      "unit": "Unit 4",
-      "phase": "第1周·Unit4扎实化",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "复听本周 Unit 4 音频",
-          "detail": "挑 3 句重录，和昨天的录音对比",
-          "src": "音频/019-Unit 4_1 Start up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "整理本周 going to 的句子",
-          "detail": "写进错词本，读一遍",
-          "examples": [
-            "I'm going to work harder at English.",
-            "What are you going to do this weekend?",
-            "She's going to read more books."
-          ],
-          "point": "复习 be going to 的陈述句和问句"
-        },
-        {
-          "type": "words",
-          "title": "复习听写错词",
-          "detail": "错词本里 Unit 4 部分再听写一遍",
-          "words": [
-            "Goal",
-            "Healthily",
-            "Exercise",
-            "October",
-            "Sentence"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-11-30",
-      "week": "一",
-      "unit": "Unit 4",
-      "phase": "第1周·Unit4扎实化",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 4 Fuel up 韵律诗＋ai/ay 发音词",
-          "detail": "跟读 afraid, may；录音 3 句",
-          "src": "音频/021-Unit 4_3 Fuel up_1 Listen and chant.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "want to + 动词：I want to do better in school.",
-          "detail": "→ 仿 2 句",
-          "examples": [
-            "I want to do better in school.（原句）",
-            "I want to read more books.（仿写）",
-            "I want to exercise every day.（自造）"
-          ],
-          "point": "want to + 动词原形：想要做某事"
-        },
-        {
-          "type": "words",
-          "title": "听写 Unit 4 词表 5 个",
-          "detail": "先听读音，再默写，最后对照",
-          "words": [
-            "November",
-            "Match",
-            "Late",
-            "Before",
-            "Sell"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-01",
-      "week": "二",
-      "unit": "Unit 4",
-      "phase": "第1周·Unit4扎实化",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 4 全文跟读一遍",
-          "detail": "录音 3 句（含 1 句 going to、1 句 want to）",
-          "src": "音频/024-Unit 4_4 Words and expressions.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "合并造句",
-          "detail": "用 going to 和 want to 各造 2 句写下来",
-          "examples": [
-            "I'm going to be a doctor in the future.",
-            "I want to help sick people.",
-            "She's going to learn English well.",
-            "He wants to play basketball."
-          ],
-          "point": "going to = 打算；want to = 想要"
-        },
-        {
-          "type": "words",
-          "title": "听写 Unit 4 词表 5 个",
-          "detail": "先听读音，再默写，最后对照",
-          "words": [
-            "Goal",
-            "Test",
-            "October",
-            "November",
-            "Sell"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-02",
-      "week": "三",
-      "unit": "Unit 4",
-      "phase": "第1周·Unit4扎实化",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 4 音频盲听 1 段",
-          "detail": "不看文本，复述大意",
-          "src": "音频/019-Unit 4_1 Start up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "看图/看中文提示说 3 句 going to",
-          "detail": "口头也行，录音",
-          "examples": [
-            "我打算读书 → I'm going to read books.",
-            "他打算跑步 → He's going to run.",
-            "我们打算打扫教室 → We're going to clean the classroom."
-          ],
-          "point": "把中文意思转成 be going to 句型"
-        },
-        {
-          "type": "review",
-          "title": "错词本全部过一遍 + 绘本 1 本",
-          "detail": "错词本全部 + 读绘本 1 本"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-03",
-      "week": "四",
-      "unit": "Unit 1",
-      "phase": "第2周·Unit1-3扎实化",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 1《A letter from your stomach》音频",
-          "detail": "跟读 3 句",
-          "src": "音频/002-Unit 1_2 Speed up_1 Read and write.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "should / shouldn't：I should eat more vegetables.",
-          "detail": "→ 仿 2 句",
-          "examples": [
-            "I should eat more vegetables.（原句）",
-            "You shouldn't eat too much candy.（仿写）",
-            "I should wash my hands before meals.（自造）"
-          ],
-          "point": "should / shouldn't + 动词原形：提建议"
-        },
-        {
-          "type": "words",
-          "title": "听写 Unit 1 核心词 5 个",
-          "detail": "先听读音，再默写，最后对照",
-          "words": [
-            "Plate",
-            "Candy",
-            "Soup",
-            "Potato"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-04",
-      "week": "五",
-      "unit": "Unit 1",
-      "phase": "第2周·Unit1-3扎实化",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 1 Fuel up 韵律诗＋ow/oa 发音",
-          "detail": "跟读，录音 3 句",
-          "src": "音频/003-Unit 1_3 Fuel up_1 Listen and chant.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "You shouldn't... 给家人提 2 条健康建议",
-          "detail": "写下来并读出",
-          "examples": [
-            "You shouldn't eat too much sugar.",
-            "You shouldn't go to bed late."
-          ],
-          "point": "shouldn't = should not，后接动词原形"
-        },
-        {
-          "type": "words",
-          "title": "听写 Unit 1 词 5 个 + 绘本 1 本",
-          "detail": "听写词表 + 读绘本 1 本",
-          "words": [
-            "Bread",
-            "Biscuit",
-            "Healthy",
-            "Problem"
-          ],
-          "books": [
-            {
-              "folder": "L5_喋喋不休的水龟",
-              "pages": 35,
-              "audio": "绘本/L5_喋喋不休的水龟.mp3",
-              "name": "喋喋不休的水龟"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-05",
-      "week": "六",
-      "unit": "Unit 2",
-      "phase": "第2周·Unit1-3扎实化",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 2《Milk box magic》音频",
-          "detail": "跟读 3 句",
-          "src": "音频/008-Unit 2_2 Speed up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "We should reuse... / Don't... 环保各造 2 句",
-          "detail": "写下来",
-          "examples": [
-            "We should reuse plastic bottles.",
-            "We should save water.",
-            "Don't use plastic bags!",
-            "Don't waste electricity."
-          ],
-          "point": "should 表义务；Don't + 动词原形 = 祈使句否定"
-        },
-        {
-          "type": "words",
-          "title": "听写 Unit 2 核心词 5 个",
-          "detail": "先听读音，再默写，最后对照",
-          "words": [
-            "Waste",
-            "Plastic",
-            "Recycle",
-            "Metal",
-            "Newspaper"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-06",
-      "week": "日",
-      "unit": "Unit 2",
-      "phase": "第2周·Unit1-3扎实化",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 2 Fuel up \"Don't use plastic every day\"＋ea/ee 发音",
-          "detail": "跟读，录音 3 句",
-          "src": "音频/009-Unit 2_3 Fuel up_1 Listen and chant.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "用 should 和 Don't 写 3 条班级环保倡议",
-          "detail": "写下来并读出",
-          "examples": [
-            "We should turn off the lights.",
-            "Don't throw rubbish everywhere.",
-            "Let's reuse old paper."
-          ],
-          "point": "倡议 = should + Don't + Let's"
-        },
-        {
-          "type": "words",
-          "title": "复习错词 + 绘本 1 本",
-          "detail": "错词本 Unit 2 部分 + 读绘本",
-          "words": [
-            "Flat",
-            "Beginning",
-            "Seat",
-            "Land",
-            "Shop"
-          ],
-          "books": [
-            {
-              "folder": "L5_小火龙",
-              "pages": 35,
-              "audio": "绘本/L5_小火龙.mp3",
-              "name": "小火龙"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-07",
-      "week": "一",
-      "unit": "Unit 3",
-      "phase": "第2周·Unit1-3扎实化",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 3 课文《The new kid and the dog》音频",
-          "detail": "跟读 3 句",
-          "src": "音频/013-Unit 3_1 Start up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "because：I'm happy because...",
-          "detail": "→ 仿 2 句",
-          "examples": [
-            "I'm unhappy because I have no friends here.（原句）",
-            "I'm happy because today is my birthday.（仿写）",
-            "He is sad because he lost his dog.（自造）"
-          ],
-          "point": "because + 完整句子：说明原因"
-        },
-        {
-          "type": "words",
-          "title": "听写 Unit 3 核心词 5 个",
-          "detail": "先听读音，再默写，最后对照",
-          "words": [
-            "Friendship",
-            "Unhappy",
-            "Both",
-            "Funny"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-08",
-      "week": "二",
-      "unit": "Unit 3",
-      "phase": "第2周·Unit1-3扎实化",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 3 Fuel up \"We're friends again!\"＋ew/ow 发音",
-          "detail": "跟读，录音 3 句",
-          "src": "音频/015-Unit 3_3 Fuel up_1 Listen and chant.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "but：We are different, but we are friends.",
-          "detail": "→ 自造 2 句",
-          "examples": [
-            "We are different, but we are friends.（原句）",
-            "He is young, but he is very strong.（自造）",
-            "I am sad, but I am happy to see you.（自造）"
-          ],
-          "point": "but 连接转折的两个句子"
-        },
-        {
-          "type": "words",
-          "title": "听写 Unit 3 词 5 个 + 绘本 1 本",
-          "detail": "听写词表 + 读绘本 1 本",
-          "words": [
-            "Rabbit",
-            "Key",
-            "Parent",
-            "Tip",
-            "Similar"
-          ],
-          "books": [
-            {
-              "folder": "L5_杰克的三明治",
-              "pages": 35,
-              "audio": "绘本/L5_杰克的三明治.mp3",
-              "name": "杰克的三明治"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-09",
-      "week": "三",
-      "unit": "Unit 1-3",
-      "phase": "第2周·Unit1-3扎实化",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 1—3 音频各盲听 1 小段",
-          "detail": "说大意",
-          "src": "音频/001-Unit 1_1 Start up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "混合造句：should / because / but 各 1 句",
-          "detail": "写下来",
-          "examples": [
-            "You should eat healthy food.",
-            "I'm happy because I have good friends.",
-            "We are different, but we are happy together."
-          ],
-          "point": "三个句型混合运用"
-        },
-        {
-          "type": "words",
-          "title": "错词本全过 + 绘本 1 本",
-          "detail": "Unit 1—3 错词 + 读绘本",
-          "words": [
-            "Plan",
-            "Openly",
-            "Healthy",
-            "Recycle",
-            "Friendship"
-          ],
-          "books": [
-            {
-              "folder": "L5_球迷阿尔夫",
-              "pages": 35,
-              "audio": "绘本/L5_球迷阿尔夫.mp3",
-              "name": "球迷阿尔夫"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-10",
-      "week": "四",
-      "unit": "Unit 5",
-      "phase": "第3周·Unit5超前",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 5 Start up 音频",
-          "detail": "跟读 3 句",
-          "src": "音频/025-Unit 5_1 Start up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "认 will + 动词原形：I will...",
-          "detail": "→ 仿 2 句",
-          "examples": [
-            "I will study hard.（仿写）",
-            "People will live in smart houses.（课文句）",
-            "I will be a teacher in the future.（自造）"
-          ],
-          "point": "will + 动词原形：预测将来；各人称一样"
-        },
-        {
-          "type": "words",
-          "title": "听写 Unit 5 真实词 5 个",
-          "detail": "先听读音，再默写，最后对照",
-          "words": [
-            "Future",
-            "Moon",
-            "Drive",
-            "Pet",
-            "Space"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-11",
-      "week": "五",
-      "unit": "Unit 5",
-      "phase": "第3周·Unit5超前",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 5 音频再听 2 遍",
-          "detail": "跟读录音",
-          "src": "音频/025-Unit 5_1 Start up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "will 否定 I won't...",
-          "detail": "→ 仿 2 句",
-          "examples": [
-            "I won't be late again.",
-            "Robots won't do all the work.",
-            "I won't watch TV too much."
-          ],
-          "point": "won't = will not，后接动词原形"
-        },
-        {
-          "type": "words",
-          "title": "听写 Unit 5 词 5 个",
-          "detail": "先听读音，再默写，最后对照",
-          "words": [
-            "Danger",
-            "Glass",
-            "Celebrate",
-            "Hundred",
-            "Pie"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-12",
-      "week": "六",
-      "unit": "Unit 4+5",
-      "phase": "第3周·Unit5超前",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 4＋5 音频混听",
-          "detail": "各录 2 句，对比 going to 和 will",
-          "src": "音频/025-Unit 5_1 Start up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "比较 will 与 be going to（预测 vs 打算）",
-          "detail": "各造 2 句",
-          "examples": [
-            "It will rain tomorrow.（预测）",
-            "I'm going to play football.（打算）",
-            "I will be a doctor.（预测/理想）",
-            "She's going to visit her grandma.（打算）"
-          ],
-          "point": "will = 预测/临时决定；be going to = 已有计划"
-        },
-        {
-          "type": "reading",
-          "title": "读绘本 1 本",
-          "detail": "读后复述 3 句",
-          "books": [
-            {
-              "folder": "L5_锁在门外",
-              "pages": 34,
-              "audio": "绘本/L5_锁在门外.mp3",
-              "name": "锁在门外"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "week": "日",
-      "unit": "Unit 5",
-      "phase": "第3周·Unit5超前",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "挑本周最不像的 3 句发音重录",
-          "detail": "对照标准音",
-          "src": "音频/026-Unit 5_2 Speed up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "My future 主题：用 will 说 3 句并写下",
-          "detail": "写下来",
-          "examples": [
-            "I will live in a big city.",
-            "I will have a robot at home.",
-            "I will travel to space."
-          ],
-          "point": "will 谈论将来"
-        },
-        {
-          "type": "words",
-          "title": "复习错词 + 绘本 1 本",
-          "detail": "Unit 5 错词 + 读绘本",
-          "words": [
-            "Fries",
-            "Bright",
-            "Shape"
-          ],
-          "books": [
-            {
-              "folder": "L7_小狗英雄",
-              "pages": 34,
-              "audio": "绘本/L7_小狗英雄.mp3",
-              "name": "小狗英雄"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-14",
-      "week": "一",
-      "unit": "Unit 5",
-      "phase": "第3周·Unit5超前",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 5 音频盲听，复述大意",
-          "detail": "不看文本",
-          "src": "音频/025-Unit 5_1 Start up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "Will you...? Yes, I will. / No, I won't.",
-          "detail": "问答 3 组",
-          "examples": [
-            "Will you go to the park? — Yes, I will.",
-            "Will you be a teacher? — No, I won't.",
-            "Will it rain tomorrow? — Yes, it will."
-          ],
-          "point": "will 的一般疑问句及回答"
-        },
-        {
-          "type": "words",
-          "title": "听写 Unit 5 词 5 个",
-          "detail": "先听读音，再默写",
-          "words": [
-            "Future",
-            "Drive",
-            "Space",
-            "Glass",
-            "Bright"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-15",
-      "week": "二",
-      "unit": "Unit 5",
-      "phase": "第3周·Unit5超前",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 5 全文跟读，录音 3 句",
-          "detail": "重点模仿语音语调",
-          "src": "音频/026-Unit 5_2 Speed up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "写 3 句\"我的未来\"",
-          "detail": "I will...（不限对错，重在会用）",
-          "examples": [
-            "I will study English every day.",
-            "I will help my family.",
-            "I will be happy and healthy."
-          ],
-          "point": "自由运用 will"
-        },
-        {
-          "type": "words",
-          "title": "错词本 Unit 5 部分复习 + 绘本 1 本",
-          "detail": "错词本 Unit 5 + 读绘本",
-          "words": [
-            "Pet",
-            "Danger",
-            "Celebrate",
-            "Hundred",
-            "Pie"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-16",
-      "week": "三",
-      "unit": "Unit 5",
-      "phase": "第3周·Unit5超前",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 5 韵律诗/语音板块跟读",
-          "detail": "跟读录音",
-          "src": "音频/027-Unit 5_3 Fuel up_1 Listen and chant.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "口头说 5 句 My future city 并录音",
-          "detail": "用 will",
-          "examples": [
-            "There will be robots in my city.",
-            "People will live in tall buildings.",
-            "We will have flying cars.",
-            "There will be parks everywhere.",
-            "I will love my future city."
-          ],
-          "point": "will + There will be"
-        },
-        {
-          "type": "reading",
-          "title": "读绘本 1 本",
-          "detail": "读后说 3 句大意",
-          "books": [
-            {
-              "folder": "L7_我才不要穿",
-              "pages": 35,
-              "audio": "绘本/L7_我才不要穿.mp3",
-              "name": "我才不要穿"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-17",
-      "week": "四",
-      "unit": "Unit 6",
-      "phase": "第4周·Unit6超前+检验",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 6 Start up 音频",
-          "detail": "跟读 3 句",
-          "src": "音频/031-Unit 6_1 Start up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "一般现在时表习俗：We eat mooncakes...",
-          "detail": "→ 仿 2 句",
-          "examples": [
-            "We eat mooncakes at the Mid-Autumn Festival.（原句）",
-            "We have a big dinner on Spring Festival.（仿写）",
-            "We eat dumplings on New Year's Day.（自造）"
-          ],
-          "point": "一般现在时表经常性的习俗"
-        },
-        {
-          "type": "words",
-          "title": "听写 Unit 6 真实词 4 个",
-          "detail": "先听读音，再默写",
-          "words": [
-            "Mooncake",
-            "September",
-            "Zookeeper",
-            "Candle"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "week": "五",
-      "unit": "Unit 6",
-      "phase": "第4周·Unit6超前+检验",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 6 音频再听，跟读录音",
-          "detail": "重点跟读节日名称",
-          "src": "音频/031-Unit 6_1 Start up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "on + 节日：on Mid-Autumn Festival",
-          "detail": "→ 造 2 句",
-          "examples": [
-            "On Mid-Autumn Festival, we eat mooncakes.",
-            "On Spring Festival, we visit relatives."
-          ],
-          "point": "具体节日/日期前用介词 on"
-        },
-        {
-          "type": "words",
-          "title": "听写 Unit 6 词 4 个",
-          "detail": "先听读音，再默写",
-          "words": [
-            "Merry",
-            "Celebration",
-            "Bell",
-            "Mooncake"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "week": "六",
-      "unit": "Unit 6",
-      "phase": "第4周·Unit6超前+检验",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 6 韵律诗/语音跟读",
-          "detail": "跟读录音",
-          "src": "音频/034-Unit 6_3 Fuel up_1 Listen and chant.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "写 My favourite festival 5 句",
-          "detail": "什么节、何时、吃什么、做什么、感受",
-          "examples": [
-            "My favourite festival is the Spring Festival.",
-            "It is in January or February.",
-            "We eat dumplings and have a big dinner.",
-            "We visit our relatives and friends.",
-            "I am very happy at the Spring Festival."
-          ],
-          "point": "按五句话框架写小短文"
-        },
-        {
-          "type": "reading",
-          "title": "读绘本 1 本",
-          "detail": "读后说 3 句大意",
-          "books": [
-            {
-              "folder": "L7_楼梯间怪兽",
-              "pages": 34,
-              "audio": "绘本/L7_楼梯间怪兽.mp3",
-              "name": "楼梯间怪兽"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-20",
-      "week": "日",
-      "unit": "全册",
-      "phase": "第4周·Unit6超前+检验",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "全册挑 6 句自己最不标准的，重录对比",
-          "detail": "对照标准音逐句改",
-          "src": "音频/024-Unit 4_4 Words and expressions.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "画\"语法树\"：每条例句 1 句",
-          "detail": "should / because / but / going to / will / 节日一般现在时",
-          "examples": [
-            "should: You should eat healthy food.",
-            "because: I'm happy because it's Sunday.",
-            "but: We are different, but we are friends.",
-            "going to: I'm going to read more.",
-            "will: I will be a doctor.",
-            "节日: We eat mooncakes on Mid-Autumn Festival."
-          ],
-          "point": "全册六种句型总结"
-        },
-        {
-          "type": "words",
-          "title": "错词本全部复习",
-          "detail": "Unit 1—6 错词过一遍",
-          "words": [
-            "Goal",
-            "Healthy",
-            "Recycle",
-            "Friendship",
-            "Future",
-            "Mooncake"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "week": "一",
-      "unit": "全册",
-      "phase": "第4周·Unit6超前+检验",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "Unit 1—6 各听 1 小段，说大意",
-          "detail": "盲听复述",
-          "src": "音频/037-Plays_Act it out_The tooth house.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "语法树看一遍，口头说出每条规则",
-          "detail": "不看例句说",
-          "examples": [
-            "should 后接动词原形",
-            "because 后面是完整句子",
-            "but 表转折",
-            "be going to 表打算",
-            "will 表预测",
-            "节日习俗用一般现在时"
-          ],
-          "point": "从例句回到规则"
-        },
-        {
-          "type": "words",
-          "title": "Unit 1—6 词表分主题盘点",
-          "detail": "食物/环保/友谊/目标/未来/节日",
-          "words": [
-            "Plate",
-            "Waste",
-            "Recycle",
-            "Friendship",
-            "Goal",
-            "Future",
-            "Mooncake"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "week": "二",
-      "unit": "全册",
-      "phase": "第4周·Unit6超前+检验",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "裸听一段没听过的课文 2 遍",
-          "detail": "再对照文本",
-          "src": "音频/038-Plays_Act it out_The right box.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "写 3 句本周错题的正确版本",
-          "detail": "从错词本挑 3 句",
-          "examples": [
-            "I'm going to visit my grandma.",
-            "You shouldn't eat too much sugar.",
-            "I'm happy because I have many friends."
-          ],
-          "point": "订正比新学更重要"
-        },
-        {
-          "type": "reading",
-          "title": "分级绘本连读 1 本",
-          "detail": "读后复述",
-          "books": [
-            {
-              "folder": "L7_罗里失声了",
-              "pages": 35,
-              "audio": "绘本/L7_罗里失声了.mp3",
-              "name": "罗里失声了"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-23",
-      "week": "三",
-      "unit": "全册",
-      "phase": "第4周·Unit6超前+检验",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "录音 3 句，和 D1 的录音对比",
-          "detail": "听出进步",
-          "src": "音频/019-Unit 4_1 Start up_1 Read and answer.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "综合：should / going to / will / because 各造 1 句",
-          "detail": "写下来",
-          "examples": [
-            "You should read every day.",
-            "I'm going to exercise this weekend.",
-            "I will be a good student.",
-            "I'm proud because I made progress."
-          ],
-          "point": "四大句型综合"
-        },
-        {
-          "type": "words",
-          "title": "错词本全过",
-          "detail": "重点复习反复错的词",
-          "words": [
-            "Healthily",
-            "October",
-            "November",
-            "Beginning",
-            "Celebration"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-24",
-      "week": "四",
-      "unit": "全册",
-      "phase": "第4周·Unit6超前+检验",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "盲听 1 段课文，复述大意",
-          "detail": "不看文本",
-          "src": "音频/040-Proper nouns.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "月度检验：认读 10 词＋造句 5 句＋写 3 句未来计划",
-          "detail": "记录在纸上，对照错词本",
-          "examples": [
-            "造句 5 句示例：I should study hard. / I'm going to read. / I will be happy. / I'm sad because... / We are different, but...",
-            "未来计划：I will read English every day. / I will help my family. / I will keep good habits."
-          ],
-          "point": "自我检验，看趋势不看分数"
-        },
-        {
-          "type": "words",
-          "title": "记录四项得分",
-          "detail": "认/用/读/听，各打 1—5 分",
-          "words": [
-            "Goal",
-            "Exercise",
-            "Healthy",
-            "Future",
-            "Mooncake"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-25",
-      "week": "五",
-      "unit": "全册",
-      "phase": "第4周·Unit6超前+检验",
-      "tasks": [
-        {
-          "type": "audio",
-          "title": "听自己最喜欢的 1 段音频，跟读录音",
-          "detail": "轻松收尾",
-          "src": "音频/021-Unit 4_3 Fuel up_1 Listen and chant.mp3"
-        },
-        {
-          "type": "grammar",
-          "title": "复盘：整理错词本、看语法树、写下个月 1 个小目标",
-          "detail": "写在错词本扉页",
-          "examples": [
-            "下月目标示例：每天读 1 本分级书 / 每周写 1 篇小短文 / 发音练到 3 句全像"
-          ],
-          "point": "定一个具体、能做到的目标"
-        },
-        {
-          "type": "review",
-          "title": "给家长讲这月学了什么",
-          "detail": "3 分钟，讲 3 件事：学了多少词、会造什么句、发音哪里进步了"
-        }
-      ]
+     "type": "words",
+     "title": "听写 Unit 4 词表前 5 个",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Goal",
+      "Drink",
+      "Healthily",
+      "Exercise",
+      "Survey"
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "week": "周日",
+   "unit": "Unit 5",
+   "phase": "第1周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/026-Unit 5_2 Speed up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第2天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "I'm going to... → 换个动作仿写",
+     "detail": "→ 写自己今天打算做的事 1 句",
+     "examples": [
+      "I'm going to work harder at English.（原句）",
+      "I'm going to read more books.（仿写）",
+      "I'm going to help my mum this evening.（自造）"
+     ],
+     "point": "be going to 后接动词原形"
+    },
+    {
+     "type": "words",
+     "title": "听写 Unit 4 词表 5 个",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Top",
+      "Test",
+      "October",
+      "Complete",
+      "Sentence"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "week": "周一",
+   "unit": "Unit 5",
+   "phase": "第1周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/027-Unit 5_3 Fuel up_1 Listen and chant.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第3天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "What are you going to do this weekend?",
+     "detail": "自问自答 3 组",
+     "examples": [
+      "What are you going to do this weekend? — I'm going to play football.",
+      "What are you going to do tomorrow? — I'm going to visit my grandma.",
+      "What are you going to do after school? — I'm going to do my homework."
+     ],
+     "point": "问句 What are you going to do...? 答句 I'm going to..."
+    },
+    {
+     "type": "words",
+     "title": "复习听写错词",
+     "detail": "错词本里 Unit 4 部分再听写一遍",
+     "words": [
+      "Goal",
+      "Healthily",
+      "Exercise",
+      "October",
+      "Sentence"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "week": "周二",
+   "unit": "Unit 5",
+   "phase": "第1周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/028-Unit 5_3 Fuel up_3 Listen and choose.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第4天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "整理本周 going to 的句子",
+     "detail": "写进错词本，读一遍",
+     "examples": [
+      "I'm going to work harder at English.",
+      "What are you going to do this weekend?",
+      "She's going to read more books."
+     ],
+     "point": "复习 be going to 的陈述句和问句"
+    },
+    {
+     "type": "words",
+     "title": "听写 Unit 4 词表 5 个",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "November",
+      "Match",
+      "Late",
+      "Before",
+      "Sell"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "week": "周三",
+   "unit": "Unit 5",
+   "phase": "第1周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/029-Unit 5_3 Fuel up_4 Listen again and write “√” or “×”.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第5天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "want to + 动词：I want to do better in school.",
+     "detail": "→ 仿 2 句",
+     "examples": [
+      "I want to do better in school.（原句）",
+      "I want to read more books.（仿写）",
+      "I want to exercise every day.（自造）"
+     ],
+     "point": "want to + 动词原形：想要做某事"
+    },
+    {
+     "type": "words",
+     "title": "听写 Unit 4 词表 5 个",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Goal",
+      "Test",
+      "October",
+      "November",
+      "Sell"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "week": "周四",
+   "unit": "Unit 5",
+   "phase": "第1周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/030-Unit 5_5 Words and expressions.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第6天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "合并造句",
+     "detail": "用 going to 和 want to 各造 2 句写下来",
+     "examples": [
+      "I'm going to be a doctor in the future.",
+      "I want to help sick people.",
+      "She's going to learn English well.",
+      "He wants to play basketball."
+     ],
+     "point": "going to = 打算；want to = 想要"
+    },
+    {
+     "type": "words",
+     "title": "听写 Unit 1 核心词 5 个",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Plate",
+      "Candy",
+      "Soup",
+      "Potato"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "week": "周五",
+   "unit": "Unit 6",
+   "phase": "第1周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 6",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/031-Unit 6_1 Start up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第7天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "看图/看中文提示说 3 句 going to",
+     "detail": "口头也行，录音",
+     "examples": [
+      "我打算读书 → I'm going to read books.",
+      "他打算跑步 → He's going to run.",
+      "我们打算打扫教室 → We're going to clean the classroom."
+     ],
+     "point": "把中文意思转成 be going to 句型"
+    },
+    {
+     "type": "words",
+     "title": "听写 Unit 1 词 5 个 + 绘本 1 本",
+     "detail": "听写词表 + 读绘本 1 本",
+     "words": [
+      "Bread",
+      "Biscuit",
+      "Healthy",
+      "Problem"
+     ],
+     "books": [
+      {
+       "folder": "L5_喋喋不休的水龟",
+       "pages": 35,
+       "audio": "绘本/L5_喋喋不休的水龟.mp3",
+       "name": "喋喋不休的水龟"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "week": "周六",
+   "unit": "Unit 6",
+   "phase": "第2周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 6",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/034-Unit 6_3 Fuel up_1 Listen and chant.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第8天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "should / shouldn't：I should eat more vegetables.",
+     "detail": "→ 仿 2 句",
+     "examples": [
+      "I should eat more vegetables.（原句）",
+      "You shouldn't eat too much candy.（仿写）",
+      "I should wash my hands before meals.（自造）"
+     ],
+     "point": "should / shouldn't + 动词原形：提建议"
+    },
+    {
+     "type": "words",
+     "title": "听写 Unit 2 核心词 5 个",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Waste",
+      "Plastic",
+      "Recycle",
+      "Metal",
+      "Newspaper"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "week": "周日",
+   "unit": "Unit 5",
+   "phase": "第2周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/025-Unit 5_1 Start up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第9天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "You shouldn't... 给家人提 2 条健康建议",
+     "detail": "写下来并读出",
+     "examples": [
+      "You shouldn't eat too much sugar.",
+      "You shouldn't go to bed late."
+     ],
+     "point": "shouldn't = should not，后接动词原形"
+    },
+    {
+     "type": "words",
+     "title": "复习错词 + 绘本 1 本",
+     "detail": "错词本 Unit 2 部分 + 读绘本",
+     "words": [
+      "Flat",
+      "Beginning",
+      "Seat",
+      "Land",
+      "Shop"
+     ],
+     "books": [
+      {
+       "folder": "L5_小火龙",
+       "pages": 35,
+       "audio": "绘本/L5_小火龙.mp3",
+       "name": "小火龙"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "week": "周一",
+   "unit": "Unit 5",
+   "phase": "第2周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/026-Unit 5_2 Speed up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第10天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "We should reuse... / Don't... 环保各造 2 句",
+     "detail": "写下来",
+     "examples": [
+      "We should reuse plastic bottles.",
+      "We should save water.",
+      "Don't use plastic bags!",
+      "Don't waste electricity."
+     ],
+     "point": "should 表义务；Don't + 动词原形 = 祈使句否定"
+    },
+    {
+     "type": "words",
+     "title": "听写 Unit 3 核心词 5 个",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Friendship",
+      "Unhappy",
+      "Both",
+      "Funny"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "week": "周二",
+   "unit": "Unit 5",
+   "phase": "第2周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/027-Unit 5_3 Fuel up_1 Listen and chant.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第11天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "用 should 和 Don't 写 3 条班级环保倡议",
+     "detail": "写下来并读出",
+     "examples": [
+      "We should turn off the lights.",
+      "Don't throw rubbish everywhere.",
+      "Let's reuse old paper."
+     ],
+     "point": "倡议 = should + Don't + Let's"
+    },
+    {
+     "type": "words",
+     "title": "听写 Unit 3 词 5 个 + 绘本 1 本",
+     "detail": "听写词表 + 读绘本 1 本",
+     "words": [
+      "Rabbit",
+      "Key",
+      "Parent",
+      "Tip",
+      "Similar"
+     ],
+     "books": [
+      {
+       "folder": "L5_杰克的三明治",
+       "pages": 35,
+       "audio": "绘本/L5_杰克的三明治.mp3",
+       "name": "杰克的三明治"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "week": "周三",
+   "unit": "Unit 5",
+   "phase": "第2周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/028-Unit 5_3 Fuel up_3 Listen and choose.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第12天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "because：I'm happy because...",
+     "detail": "→ 仿 2 句",
+     "examples": [
+      "I'm unhappy because I have no friends here.（原句）",
+      "I'm happy because today is my birthday.（仿写）",
+      "He is sad because he lost his dog.（自造）"
+     ],
+     "point": "because + 完整句子：说明原因"
+    },
+    {
+     "type": "words",
+     "title": "错词本全过 + 绘本 1 本",
+     "detail": "Unit 1—3 错词 + 读绘本",
+     "words": [
+      "Plan",
+      "Openly",
+      "Healthy",
+      "Recycle",
+      "Friendship"
+     ],
+     "books": [
+      {
+       "folder": "L5_球迷阿尔夫",
+       "pages": 35,
+       "audio": "绘本/L5_球迷阿尔夫.mp3",
+       "name": "球迷阿尔夫"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "week": "周四",
+   "unit": "Unit 5",
+   "phase": "第2周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/029-Unit 5_3 Fuel up_4 Listen again and write “√” or “×”.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第13天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "but：We are different, but we are friends.",
+     "detail": "→ 自造 2 句",
+     "examples": [
+      "We are different, but we are friends.（原句）",
+      "He is young, but he is very strong.（自造）",
+      "I am sad, but I am happy to see you.（自造）"
+     ],
+     "point": "but 连接转折的两个句子"
+    },
+    {
+     "type": "words",
+     "title": "听写 Unit 5 真实词 5 个",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Future",
+      "Moon",
+      "Drive",
+      "Pet",
+      "Space"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "week": "周五",
+   "unit": "Unit 5",
+   "phase": "第2周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/030-Unit 5_5 Words and expressions.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第14天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "混合造句：should / because / but 各 1 句",
+     "detail": "写下来",
+     "examples": [
+      "You should eat healthy food.",
+      "I'm happy because I have good friends.",
+      "We are different, but we are happy together."
+     ],
+     "point": "三个句型混合运用"
+    },
+    {
+     "type": "words",
+     "title": "听写 Unit 5 词 5 个",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Danger",
+      "Glass",
+      "Celebrate",
+      "Hundred",
+      "Pie"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "week": "周六",
+   "unit": "Unit 6",
+   "phase": "第3周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 6",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/031-Unit 6_1 Start up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第15天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "认 will + 动词原形：I will...",
+     "detail": "→ 仿 2 句",
+     "examples": [
+      "I will study hard.（仿写）",
+      "People will live in smart houses.（课文句）",
+      "I will be a teacher in the future.（自造）"
+     ],
+     "point": "will + 动词原形：预测将来；各人称一样"
+    },
+    {
+     "type": "words",
+     "title": "复习错词 + 绘本 1 本",
+     "detail": "Unit 5 错词 + 读绘本",
+     "words": [
+      "Fries",
+      "Bright",
+      "Shape"
+     ],
+     "books": [
+      {
+       "folder": "L7_小狗英雄",
+       "pages": 34,
+       "audio": "绘本/L7_小狗英雄.mp3",
+       "name": "小狗英雄"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "week": "周日",
+   "unit": "Unit 6",
+   "phase": "第3周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 6",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/034-Unit 6_3 Fuel up_1 Listen and chant.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第16天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "will 否定 I won't...",
+     "detail": "→ 仿 2 句",
+     "examples": [
+      "I won't be late again.",
+      "Robots won't do all the work.",
+      "I won't watch TV too much."
+     ],
+     "point": "won't = will not，后接动词原形"
+    },
+    {
+     "type": "words",
+     "title": "听写 Unit 5 词 5 个",
+     "detail": "先听读音，再默写",
+     "words": [
+      "Future",
+      "Drive",
+      "Space",
+      "Glass",
+      "Bright"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "week": "周一",
+   "unit": "Unit 5",
+   "phase": "第3周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/025-Unit 5_1 Start up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第17天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "比较 will 与 be going to（预测 vs 打算）",
+     "detail": "各造 2 句",
+     "examples": [
+      "It will rain tomorrow.（预测）",
+      "I'm going to play football.（打算）",
+      "I will be a doctor.（预测/理想）",
+      "She's going to visit her grandma.（打算）"
+     ],
+     "point": "will = 预测/临时决定；be going to = 已有计划"
+    },
+    {
+     "type": "words",
+     "title": "错词本 Unit 5 部分复习 + 绘本 1 本",
+     "detail": "错词本 Unit 5 + 读绘本",
+     "words": [
+      "Pet",
+      "Danger",
+      "Celebrate",
+      "Hundred",
+      "Pie"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "week": "周二",
+   "unit": "Unit 5",
+   "phase": "第3周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/026-Unit 5_2 Speed up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第18天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359,
+      360
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "My future 主题：用 will 说 3 句并写下",
+     "detail": "写下来",
+     "examples": [
+      "I will live in a big city.",
+      "I will have a robot at home.",
+      "I will travel to space."
+     ],
+     "point": "will 谈论将来"
+    },
+    {
+     "type": "words",
+     "title": "听写 Unit 6 真实词 4 个",
+     "detail": "先听读音，再默写",
+     "words": [
+      "Mooncake",
+      "September",
+      "Zookeeper",
+      "Candle"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "week": "周三",
+   "unit": "Unit 5",
+   "phase": "第3周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/027-Unit 5_3 Fuel up_1 Listen and chant.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第19天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      361,
+      362,
+      363,
+      364,
+      365,
+      366,
+      367,
+      368,
+      369,
+      370,
+      371,
+      372,
+      373,
+      374,
+      375,
+      376,
+      377,
+      378,
+      379,
+      380
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "Will you...? Yes, I will. / No, I won't.",
+     "detail": "问答 3 组",
+     "examples": [
+      "Will you go to the park? — Yes, I will.",
+      "Will you be a teacher? — No, I won't.",
+      "Will it rain tomorrow? — Yes, it will."
+     ],
+     "point": "will 的一般疑问句及回答"
+    },
+    {
+     "type": "words",
+     "title": "听写 Unit 6 词 4 个",
+     "detail": "先听读音，再默写",
+     "words": [
+      "Merry",
+      "Celebration",
+      "Bell",
+      "Mooncake"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "week": "周四",
+   "unit": "Unit 5",
+   "phase": "第3周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/028-Unit 5_3 Fuel up_3 Listen and choose.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第20天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      381,
+      382,
+      383,
+      384,
+      385,
+      386,
+      387,
+      388,
+      389,
+      390,
+      391,
+      392,
+      393,
+      394,
+      395,
+      396,
+      397,
+      398,
+      399,
+      400
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "写 3 句\"我的未来\"",
+     "detail": "I will...（不限对错，重在会用）",
+     "examples": [
+      "I will study English every day.",
+      "I will help my family.",
+      "I will be happy and healthy."
+     ],
+     "point": "自由运用 will"
+    },
+    {
+     "type": "words",
+     "title": "错词本全部复习",
+     "detail": "Unit 1—6 错词过一遍",
+     "words": [
+      "Goal",
+      "Healthy",
+      "Recycle",
+      "Friendship",
+      "Future",
+      "Mooncake"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "week": "周五",
+   "unit": "Unit 5",
+   "phase": "第3周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/029-Unit 5_3 Fuel up_4 Listen again and write “√” or “×”.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第21天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      411,
+      412,
+      413,
+      414,
+      415,
+      416,
+      417,
+      418,
+      419,
+      420
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "口头说 5 句 My future city 并录音",
+     "detail": "用 will",
+     "examples": [
+      "There will be robots in my city.",
+      "People will live in tall buildings.",
+      "We will have flying cars.",
+      "There will be parks everywhere.",
+      "I will love my future city."
+     ],
+     "point": "will + There will be"
+    },
+    {
+     "type": "words",
+     "title": "Unit 1—6 词表分主题盘点",
+     "detail": "食物/环保/友谊/目标/未来/节日",
+     "words": [
+      "Plate",
+      "Waste",
+      "Recycle",
+      "Friendship",
+      "Goal",
+      "Future",
+      "Mooncake"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "week": "周六",
+   "unit": "Unit 5",
+   "phase": "第4周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/030-Unit 5_5 Words and expressions.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第22天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      421,
+      422,
+      423,
+      424,
+      425,
+      426,
+      427,
+      428,
+      429,
+      430,
+      431,
+      432,
+      433,
+      434,
+      435,
+      436,
+      437,
+      438,
+      439,
+      440
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "一般现在时表习俗：We eat mooncakes...",
+     "detail": "→ 仿 2 句",
+     "examples": [
+      "We eat mooncakes at the Mid-Autumn Festival.（原句）",
+      "We have a big dinner on Spring Festival.（仿写）",
+      "We eat dumplings on New Year's Day.（自造）"
+     ],
+     "point": "一般现在时表经常性的习俗"
+    },
+    {
+     "type": "words",
+     "title": "错词本全过",
+     "detail": "重点复习反复错的词",
+     "words": [
+      "Healthily",
+      "October",
+      "November",
+      "Beginning",
+      "Celebration"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "week": "周日",
+   "unit": "Unit 6",
+   "phase": "第4周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 6",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/031-Unit 6_1 Start up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第23天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      441,
+      442,
+      443,
+      444,
+      445,
+      446,
+      447,
+      448,
+      449,
+      450,
+      451,
+      452,
+      453,
+      454,
+      455,
+      456,
+      457,
+      458,
+      459,
+      460
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "on + 节日：on Mid-Autumn Festival",
+     "detail": "→ 造 2 句",
+     "examples": [
+      "On Mid-Autumn Festival, we eat mooncakes.",
+      "On Spring Festival, we visit relatives."
+     ],
+     "point": "具体节日/日期前用介词 on"
+    },
+    {
+     "type": "words",
+     "title": "记录四项得分",
+     "detail": "认/用/读/听，各打 1—5 分",
+     "words": [
+      "Goal",
+      "Exercise",
+      "Healthy",
+      "Future",
+      "Mooncake"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "week": "周一",
+   "unit": "Unit 6",
+   "phase": "第4周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 6",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/034-Unit 6_3 Fuel up_1 Listen and chant.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第24天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      461,
+      462,
+      463,
+      464,
+      465,
+      466,
+      467,
+      468,
+      469,
+      470,
+      471,
+      472,
+      473,
+      474,
+      475,
+      476,
+      477,
+      478,
+      479,
+      480
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "写 My favourite festival 5 句",
+     "detail": "什么节、何时、吃什么、做什么、感受",
+     "examples": [
+      "My favourite festival is the Spring Festival.",
+      "It is in January or February.",
+      "We eat dumplings and have a big dinner.",
+      "We visit our relatives and friends.",
+      "I am very happy at the Spring Festival."
+     ],
+     "point": "按五句话框架写小短文"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第24组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "A few",
+      "Biscuit",
+      "Heavy",
+      "Sleepy",
+      "Always"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "week": "周二",
+   "unit": "Unit 5",
+   "phase": "第4周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/025-Unit 5_1 Start up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第25天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      481,
+      482,
+      483,
+      484,
+      485,
+      486,
+      487,
+      488,
+      489,
+      490,
+      491,
+      492,
+      493,
+      494,
+      495,
+      496,
+      497,
+      498,
+      499,
+      500
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "画\"语法树\"：每条例句 1 句",
+     "detail": "should / because / but / going to / will / 节日一般现在时",
+     "examples": [
+      "should: You should eat healthy food.",
+      "because: I'm happy because it's Sunday.",
+      "but: We are different, but we are friends.",
+      "going to: I'm going to read more.",
+      "will: I will be a doctor.",
+      "节日: We eat mooncakes on Mid-Autumn Festival."
+     ],
+     "point": "全册六种句型总结"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第25组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Change",
+      "Healthy",
+      "Problem",
+      "Waste",
+      "Plastic"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "week": "周三",
+   "unit": "Unit 5",
+   "phase": "第4周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/026-Unit 5_2 Speed up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第26天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      501,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507,
+      508,
+      509,
+      510,
+      511,
+      512,
+      513,
+      514,
+      515,
+      516,
+      517,
+      518,
+      519,
+      520
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "语法树看一遍，口头说出每条规则",
+     "detail": "不看例句说",
+     "examples": [
+      "should 后接动词原形",
+      "because 后面是完整句子",
+      "but 表转折",
+      "be going to 表打算",
+      "will 表预测",
+      "节日习俗用一般现在时"
+     ],
+     "point": "从例句回到规则"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第26组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Throw",
+      "Useful",
+      "Yours",
+      "Recycle",
+      "Each"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "week": "周四",
+   "unit": "Unit 5",
+   "phase": "第4周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/027-Unit 5_3 Fuel up_1 Listen and chant.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第27天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      521,
+      522,
+      523,
+      524,
+      525,
+      526,
+      527,
+      528,
+      529,
+      530,
+      531,
+      532,
+      533,
+      534,
+      535,
+      536,
+      537,
+      538,
+      539,
+      540
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "写 3 句本周错题的正确版本",
+     "detail": "从错词本挑 3 句",
+     "examples": [
+      "I'm going to visit my grandma.",
+      "You shouldn't eat too much sugar.",
+      "I'm happy because I have many friends."
+     ],
+     "point": "订正比新学更重要"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第27组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Over",
+      "Metal",
+      "Into",
+      "Turn into",
+      "Newspaper"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "week": "周五",
+   "unit": "Unit 5",
+   "phase": "第4周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/028-Unit 5_3 Fuel up_3 Listen and choose.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第28天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      541,
+      542,
+      543,
+      544,
+      545,
+      546,
+      547,
+      548,
+      549,
+      550,
+      551,
+      552,
+      553,
+      554,
+      555,
+      556,
+      557,
+      558,
+      559,
+      560
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "综合：should / going to / will / because 各造 1 句",
+     "detail": "写下来",
+     "examples": [
+      "You should read every day.",
+      "I'm going to exercise this weekend.",
+      "I will be a good student.",
+      "I'm proud because I made progress."
+     ],
+     "point": "四大句型综合"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第28组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Flat",
+      "Beginning",
+      "Off",
+      "Take off",
+      "Seat"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "week": "周六",
+   "unit": "Unit 5",
+   "phase": "第5周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/029-Unit 5_3 Fuel up_4 Listen again and write “√” or “×”.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第29天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      561,
+      562,
+      563,
+      564,
+      565,
+      566,
+      567,
+      568,
+      569,
+      570,
+      571,
+      572,
+      573,
+      574,
+      575,
+      576,
+      577,
+      578,
+      579,
+      580
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "月度检验：认读 10 词＋造句 5 句＋写 3 句未来计划",
+     "detail": "记录在纸上，对照错词本",
+     "examples": [
+      "造句 5 句示例：I should study hard. / I'm going to read. / I will be happy. / I'm sad because... / We are different, but...",
+      "未来计划：I will read English every day. / I will help my family. / I will keep good habits."
+     ],
+     "point": "自我检验，看趋势不看分数"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第29组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Land",
+      "Shop",
+      "Friendship",
+      "Unhappy",
+      "Both"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "week": "周日",
+   "unit": "Unit 5",
+   "phase": "第5周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/030-Unit 5_5 Words and expressions.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第30天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      581,
+      582,
+      583,
+      584,
+      585,
+      586,
+      587,
+      588,
+      589,
+      590,
+      591,
+      592,
+      593,
+      594,
+      595,
+      596,
+      597,
+      598,
+      599,
+      600
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "复盘：整理错词本、看语法树、写下个月 1 个小目标",
+     "detail": "写在错词本扉页",
+     "examples": [
+      "下月目标示例：每天读 1 本分级书 / 每周写 1 篇小短文 / 发音练到 3 句全像"
+     ],
+     "point": "定一个具体、能做到的目标"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第30组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Funny",
+      "Musical",
+      "Er",
+      "Rabbit",
+      "Key"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "week": "周一",
+   "unit": "Unit 6",
+   "phase": "第5周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 6",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/031-Unit 6_1 Start up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第31天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      607,
+      608,
+      609,
+      610,
+      611,
+      612,
+      613,
+      614,
+      615,
+      616,
+      617,
+      618,
+      619,
+      620
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "用 should 给朋友提两条健康建议",
+     "detail": "先说应该做什么，再说不应该做什么",
+     "examples": [
+      "You should eat more vegetables.",
+      "You shouldn't drink too much cola."
+     ],
+     "point": "should + 动词原形；shouldn't + 动词原形"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第31组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Parent",
+      "Tip",
+      "Similar",
+      "Plan",
+      "Openly"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "week": "周二",
+   "unit": "Unit 6",
+   "phase": "第5周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 6",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/034-Unit 6_3 Fuel up_1 Listen and chant.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第32天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      621,
+      622,
+      623,
+      624,
+      625,
+      626,
+      627,
+      628,
+      629,
+      630,
+      631,
+      632,
+      633,
+      634,
+      635,
+      636,
+      637,
+      638,
+      639,
+      640
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "用 will 说三件将来的事",
+     "detail": "写3句，说说你将来会做什么",
+     "examples": [
+      "I will be a teacher.",
+      "I will live in Beijing.",
+      "I will help my family."
+     ],
+     "point": "will + 动词原形，表示将来"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第32组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Goal",
+      "Drink",
+      "Healthily",
+      "Exercise",
+      "Survey"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "week": "周三",
+   "unit": "Unit 5",
+   "phase": "第5周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/025-Unit 5_1 Start up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第33天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      641,
+      642,
+      643,
+      644,
+      645,
+      646,
+      647,
+      648,
+      649,
+      650,
+      651,
+      652,
+      653,
+      654,
+      655,
+      656,
+      657,
+      658,
+      659,
+      660
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "用 be going to 说周末计划",
+     "detail": "写3句周末打算做的事",
+     "examples": [
+      "I am going to read a book.",
+      "I am going to play football.",
+      "I am going to visit my grandma."
+     ],
+     "point": "be going to + 动词原形，表示打算"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第33组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Top",
+      "Test",
+      "October",
+      "Complete",
+      "Sentence"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "week": "周四",
+   "unit": "Unit 5",
+   "phase": "第5周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/026-Unit 5_2 Speed up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第34天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      661,
+      662,
+      663,
+      664,
+      665,
+      666,
+      667,
+      668,
+      669,
+      670,
+      671,
+      672,
+      673,
+      674,
+      675,
+      676,
+      677,
+      678,
+      679,
+      680
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "比较级说两个东西",
+     "detail": "找两样东西，用比较级说一句",
+     "examples": [
+      "My bag is bigger than your bag.",
+      "This apple is redder than that one."
+     ],
+     "point": "比较级 + than，表示\"比……更\""
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第34组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "November",
+      "Match",
+      "Late",
+      "Be late for school",
+      "Before"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "week": "周五",
+   "unit": "Unit 5",
+   "phase": "第5周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/027-Unit 5_3 Fuel up_1 Listen and chant.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第35天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      681,
+      682,
+      683,
+      684,
+      685,
+      686,
+      687,
+      688,
+      689,
+      690,
+      691,
+      692,
+      693,
+      694,
+      695,
+      696,
+      697,
+      698,
+      699,
+      700
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "There be 句型说房间里有什么",
+     "detail": "用 There is / There are 写3句",
+     "examples": [
+      "There is a bed in my room.",
+      "There are some books on the desk."
+     ],
+     "point": "There is + 单数；There are + 复数"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第35组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Sell",
+      "Buy",
+      "Medicine",
+      "Hurry",
+      "Classroom"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-09",
+   "week": "周六",
+   "unit": "Unit 5",
+   "phase": "第6周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/028-Unit 5_3 Fuel up_3 Listen and choose.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第36天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      701,
+      702,
+      703,
+      704,
+      705,
+      706,
+      707,
+      708,
+      709,
+      710,
+      711,
+      712,
+      713,
+      714,
+      715,
+      716,
+      717,
+      718,
+      719,
+      720
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "认句型：What's Lingling going to do?",
+     "detail": "→ 仿 1 句 → 自造 1 句",
+     "examples": [
+      "What's Lingling going to do?（原句）",
+      "What are you going to do this weekend?（仿写）",
+      "What is your father going to do tomorrow?（自造）"
+     ],
+     "point": "be going to + 动词原形：打算做某事"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第36组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Afraid",
+      "Future",
+      "Moon",
+      "Drive",
+      "Pet"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-10",
+   "week": "周日",
+   "unit": "Unit 5",
+   "phase": "第6周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/029-Unit 5_3 Fuel up_4 Listen again and write “√” or “×”.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第37天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      721,
+      722,
+      723,
+      724,
+      725,
+      726,
+      727,
+      728,
+      729,
+      730,
+      731,
+      732,
+      733,
+      734,
+      735,
+      736,
+      737,
+      738,
+      739,
+      740
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "I'm going to... → 换个动作仿写",
+     "detail": "→ 写自己今天打算做的事 1 句",
+     "examples": [
+      "I'm going to work harder at English.（原句）",
+      "I'm going to read more books.（仿写）",
+      "I'm going to help my mum this evening.（自造）"
+     ],
+     "point": "be going to 后接动词原形"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第37组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Space",
+      "Danger",
+      "Glass",
+      "Celebrate",
+      "Hundred"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "week": "周一",
+   "unit": "Unit 5",
+   "phase": "第6周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/030-Unit 5_5 Words and expressions.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第38天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      741,
+      742,
+      743,
+      744,
+      745,
+      746,
+      747,
+      748,
+      749,
+      750,
+      751,
+      752,
+      753,
+      754,
+      755,
+      756,
+      757,
+      758,
+      759,
+      760
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "What are you going to do this weekend?",
+     "detail": "自问自答 3 组",
+     "examples": [
+      "What are you going to do this weekend? — I'm going to play football.",
+      "What are you going to do tomorrow? — I'm going to visit my grandma.",
+      "What are you going to do after school? — I'm going to do my homework."
+     ],
+     "point": "问句 What are you going to do...? 答句 I'm going to..."
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第38组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Pie",
+      "Fries",
+      "Bright",
+      "Shape",
+      "Bell"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "week": "周二",
+   "unit": "Unit 6",
+   "phase": "第6周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 6",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/031-Unit 6_1 Start up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第39天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      761,
+      762,
+      763,
+      764,
+      765,
+      766,
+      767,
+      768,
+      769,
+      770,
+      771,
+      772,
+      773,
+      774,
+      775,
+      776,
+      777,
+      778,
+      779,
+      780
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "整理本周 going to 的句子",
+     "detail": "写进错词本，读一遍",
+     "examples": [
+      "I'm going to work harder at English.",
+      "What are you going to do this weekend?",
+      "She's going to read more books."
+     ],
+     "point": "复习 be going to 的陈述句和问句"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第39组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Boat",
+      "Mooncake",
+      "September",
+      "Zookeeper",
+      "Candle"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "week": "周三",
+   "unit": "Unit 6",
+   "phase": "第6周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 6",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/034-Unit 6_3 Fuel up_1 Listen and chant.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第40天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      781,
+      782,
+      783,
+      784,
+      785,
+      786,
+      787,
+      788,
+      789,
+      790,
+      791,
+      792,
+      793,
+      794,
+      795,
+      796,
+      797,
+      798,
+      799,
+      800
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "want to + 动词：I want to do better in school.",
+     "detail": "→ 仿 2 句",
+     "examples": [
+      "I want to do better in school.（原句）",
+      "I want to read more books.（仿写）",
+      "I want to exercise every day.（自造）"
+     ],
+     "point": "want to + 动词原形：想要做某事"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第40组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Merry",
+      "Merry Christmas",
+      "Celebration",
+      "Plate",
+      "Group"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-14",
+   "week": "周四",
+   "unit": "Unit 5",
+   "phase": "第6周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/025-Unit 5_1 Start up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第41天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      810,
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "合并造句",
+     "detail": "用 going to 和 want to 各造 2 句写下来",
+     "examples": [
+      "I'm going to be a doctor in the future.",
+      "I want to help sick people.",
+      "She's going to learn English well.",
+      "He wants to play basketball."
+     ],
+     "point": "going to = 打算；want to = 想要"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第41组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Food group",
+      "Candy",
+      "Chocolate",
+      "Cola",
+      "Chips"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-15",
+   "week": "周五",
+   "unit": "Unit 5",
+   "phase": "第6周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/026-Unit 5_2 Speed up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第42天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      821,
+      822,
+      823,
+      824,
+      825,
+      826,
+      827,
+      828,
+      829,
+      830,
+      831,
+      832,
+      833,
+      834,
+      835,
+      836,
+      837,
+      838,
+      839,
+      840
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "看图/看中文提示说 3 句 going to",
+     "detail": "口头也行，录音",
+     "examples": [
+      "我打算读书 → I'm going to read books.",
+      "他打算跑步 → He's going to run.",
+      "我们打算打扫教室 → We're going to clean the classroom."
+     ],
+     "point": "把中文意思转成 be going to 句型"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第42组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Soup",
+      "Potato",
+      "Cheese",
+      "Letter",
+      "Stomach"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-16",
+   "week": "周六",
+   "unit": "Unit 5",
+   "phase": "第7周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/027-Unit 5_3 Fuel up_1 Listen and chant.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第43天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "should / shouldn't：I should eat more vegetables.",
+     "detail": "→ 仿 2 句",
+     "examples": [
+      "I should eat more vegetables.（原句）",
+      "You shouldn't eat too much candy.（仿写）",
+      "I should wash my hands before meals.（自造）"
+     ],
+     "point": "should / shouldn't + 动词原形：提建议"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第43组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Enough",
+      "That's enough",
+      "Bad",
+      "Bread",
+      "A few"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-17",
+   "week": "周日",
+   "unit": "Unit 5",
+   "phase": "第7周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/028-Unit 5_3 Fuel up_3 Listen and choose.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第44天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      869,
+      870,
+      871,
+      872,
+      873,
+      874,
+      875,
+      876,
+      877,
+      878,
+      879,
+      880
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "You shouldn't... 给家人提 2 条健康建议",
+     "detail": "写下来并读出",
+     "examples": [
+      "You shouldn't eat too much sugar.",
+      "You shouldn't go to bed late."
+     ],
+     "point": "shouldn't = should not，后接动词原形"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第44组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Biscuit",
+      "Heavy",
+      "Sleepy",
+      "Always",
+      "Change"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-18",
+   "week": "周一",
+   "unit": "Unit 5",
+   "phase": "第7周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/029-Unit 5_3 Fuel up_4 Listen again and write “√” or “×”.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第45天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      881,
+      882,
+      883,
+      884,
+      885,
+      886,
+      887,
+      888,
+      889,
+      890,
+      891,
+      892,
+      893,
+      894,
+      895,
+      896,
+      897,
+      898,
+      899,
+      900
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "We should reuse... / Don't... 环保各造 2 句",
+     "detail": "写下来",
+     "examples": [
+      "We should reuse plastic bottles.",
+      "We should save water.",
+      "Don't use plastic bags!",
+      "Don't waste electricity."
+     ],
+     "point": "should 表义务；Don't + 动词原形 = 祈使句否定"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第45组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Healthy",
+      "Problem",
+      "Waste",
+      "Plastic",
+      "Throw"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-19",
+   "week": "周二",
+   "unit": "Unit 5",
+   "phase": "第7周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 5",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/030-Unit 5_5 Words and expressions.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第46天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "用 should 和 Don't 写 3 条班级环保倡议",
+     "detail": "写下来并读出",
+     "examples": [
+      "We should turn off the lights.",
+      "Don't throw rubbish everywhere.",
+      "Let's reuse old paper."
+     ],
+     "point": "倡议 = should + Don't + Let's"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第46组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Useful",
+      "Yours",
+      "Recycle",
+      "Each",
+      "Over"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-20",
+   "week": "周三",
+   "unit": "Unit 6",
+   "phase": "第7周·每日四练",
+   "tasks": [
+    {
+     "type": "audio",
+     "title": "跟读课文 · Unit 6",
+     "detail": "盲听2遍＋跟读3句录音",
+     "src": "音频/031-Unit 6_1 Start up_1 Read and answer.mp3"
+    },
+    {
+     "type": "grammarquiz",
+     "title": "语法练习 · 第47天",
+     "detail": "先做题干，做完输入密码看答案和详解；点\"重练\"的题3天后再出现",
+     "qids": [
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936,
+      937,
+      938,
+      939,
+      940
+     ]
+    },
+    {
+     "type": "grammar",
+     "title": "because：I'm happy because...",
+     "detail": "→ 仿 2 句",
+     "examples": [
+      "I'm unhappy because I have no friends here.（原句）",
+      "I'm happy because today is my birthday.（仿写）",
+      "He is sad because he lost his dog.（自造）"
+     ],
+     "point": "because + 完整句子：说明原因"
+    },
+    {
+     "type": "words",
+     "title": "听写单词 · 第47组",
+     "detail": "先听读音，再默写，最后对照",
+     "words": [
+      "Metal",
+      "Into",
+      "Turn into",
+      "Newspaper",
+      "Flat"
+     ]
+    }
+   ]
+  }
+ ]
 }
