@@ -89,6 +89,9 @@
   .gqitem .rep{font-size:10px;color:#b07a1e;background:#fff0d6;border-radius:4px;padding:1px 5px;margin-left:5px}
   .gqitem .rebtn{display:inline-block;margin-left:8px;font-size:11px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink2);padding:2px 8px;cursor:pointer;font-family:inherit}
   .gqitem .rebtn:hover{border-color:#7c5cc4;color:#7c5cc4}
+  .gqitem .rebtn.set{background:#f3ecff;color:#7c5cc4;border-color:#b9a3e6}
+  #gqtoast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(10px);background:#2c3a3e;color:#fff;font-size:13px;padding:10px 16px;border-radius:22px;z-index:999;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 4px 16px rgba(0,0,0,.18);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+  #gqtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .gqitem .detail{display:none;margin-top:6px;background:#faf8f4;border-left:3px solid #7c5cc4;padding:7px 10px;border-radius:0 6px 6px 0;font-size:12.5px}
   .gqitem .detail .ans{color:#1a8a5a;font-weight:600}
   .gqitem .detail .exp{color:var(--ink2);margin-top:3px;line-height:1.6}
@@ -251,7 +254,18 @@ function saveRepractice(){
   if(canCloud())fetch(GQ_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(REP)}).catch(()=>{});
 }
 function markRepractice(qid){
-  REP[String(qid)]=dateAdd(today(),3);saveRepractice();render();
+  const k=String(qid);
+  if(REP[k]){delete REP[k];saveRepractice();toast('已取消第 '+qid+' 题的重练');render();return}
+  const d=dateAdd(today(),3);
+  REP[k]=d;saveRepractice();
+  toast('✓ 第 '+qid+' 题已设重练：'+d.slice(5).replace('-','/')+' 会再出现');
+  render();
+}
+function toast(msg){
+  let t=document.getElementById('gqtoast');
+  if(!t){t=document.createElement('div');t.id='gqtoast';document.body.appendChild(t)}
+  t.textContent=msg;t.className='show';
+  clearTimeout(t._tm);t._tm=setTimeout(()=>t.className='',2600);
 }
 // 取当天语法题：计划题 + 今天到期的重练题
 function grammarQuestions(t){
@@ -371,8 +385,10 @@ function render(){
         <div class="gqlist">`+qs.map(q=>{
           const isRep=repIds.includes(q.id);
           const shortSec=q.sec.replace(/（Unit[^）]*）/g,'');
+          const repDate=REP[String(q.id)]||'';
+          const reLabel=repDate?('✓ '+repDate.slice(5).replace('-','/')+'重练'):'重练';
           return `<div class="gqitem" data-qid="${q.id}">
-            <div class="qline"><span class="qno">${q.id}.</span>${q.q}<span class="sec">${shortSec}</span>${isRep?'<span class="rep">重练</span>':''}<button class="rebtn" type="button" title="点后3天再练">重练</button></div>
+            <div class="qline"><span class="qno">${q.id}.</span>${q.q}<span class="sec">${shortSec}</span>${isRep?'<span class="rep">重练</span>':''}<button class="rebtn ${repDate?'set':''}" type="button" title="${repDate?'已设为 '+repDate+' 重练，点可取消':'点后3天再练'}">${reLabel}</button></div>
             <div class="detail"><div class="ans">答案：${q.a||'—'}</div><div class="exp">${q.e||''}</div></div>
           </div>`;
         }).join('')+`</div>`;
