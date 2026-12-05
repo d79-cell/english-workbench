@@ -74,6 +74,30 @@
   .word .fb button.no{background:#fdeaea;color:#c0392b;border-color:#e59a94}
   .word.due{border-color:#e8b96a;background:#fffaf0}
   .word .tag{font-size:10px;color:#b07a1e;background:#fff0d6;border-radius:4px;padding:1px 4px;margin-top:2px;display:inline-block}
+  /* 语法练习区 */
+  .task.gq{border-left-color:#7c5cc4}
+  .task.gq .num{background:#7c5cc4}
+  .gqbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .gqbar button{border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:8px;padding:7px 12px;font-size:13px;font-family:inherit;cursor:pointer}
+  .gqbar button.open{background:var(--accent);color:#fff}
+  .gqbar .hint{font-size:11.5px;color:var(--ink3)}
+  .gqitem{border-bottom:1px solid var(--line);padding:9px 0}
+  .gqitem:last-child{border-bottom:0}
+  .gqitem .qline{font-size:13.5px;line-height:1.6}
+  .gqitem .qno{display:inline-block;min-width:24px;color:#7c5cc4;font-weight:600}
+  .gqitem .sec{font-size:10px;color:var(--ink3);background:#f0f3f1;border-radius:4px;padding:1px 5px;margin-left:5px}
+  .gqitem .rep{font-size:10px;color:#b07a1e;background:#fff0d6;border-radius:4px;padding:1px 5px;margin-left:5px}
+  .gqitem .rebtn{display:inline-block;margin-left:8px;font-size:11px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink2);padding:2px 8px;cursor:pointer;font-family:inherit}
+  .gqitem .rebtn:hover{border-color:#7c5cc4;color:#7c5cc4}
+  .gqitem .detail{display:none;margin-top:6px;background:#faf8f4;border-left:3px solid #7c5cc4;padding:7px 10px;border-radius:0 6px 6px 0;font-size:12.5px}
+  .gqitem .detail .ans{color:#1a8a5a;font-weight:600}
+  .gqitem .detail .exp{color:var(--ink2);margin-top:3px;line-height:1.6}
+  .showAns .gqitem .detail{display:block}
+  .pwbox{display:none;gap:6px;align-items:center;margin:8px 0;padding:8px;background:#faf8f4;border-radius:8px}
+  .pwbox.show{display:flex}
+  .pwbox input{flex:1;min-width:80px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:13px;font-family:inherit}
+  .pwbox button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit}
+  .pwbox .err{font-size:11px;color:#c0392b}
   .memhint{font-size:11.5px;color:var(--ink3);margin-top:8px;text-align:center}
 
   .link{display:block;text-align:center;background:var(--blue);color:#fff;border-radius:11px;padding:13px;text-decoration:none;font-weight:600;font-size:14px}
@@ -123,7 +147,9 @@
 </div>
 
 <script>
-let D=[],W={},A={},cur=0,au=null;
+let D=[],W={},A={},BANK=[],REP={},cur=0,au=null;
+const GQ_PASSWORD='201530';   // 语法练习答案密码
+const GQ_API='/api/data/repractice.json'; // 重练记录后台文件
 const enc=s=>s.split('/').map(encodeURIComponent).join('/');
 function key(d){return 'engwb_done_'+d}
 function got(d){try{return JSON.parse(localStorage.getItem(key(d))||'[]')}catch(e){return []}}
@@ -199,11 +225,42 @@ function dueWords(plan,t){
 }
 
 fetch('data/tasks.json').then(r=>r.json()).then(async t=>{
-  const [w,a]=await Promise.all([fetch('data/wordlist.json').then(r=>r.json()),fetch('data/wordaudio.json').then(r=>r.json())]);
-  D=t.days;W=w;A=a;
+  const [w,a,bank]=await Promise.all([
+    fetch('data/wordlist.json').then(r=>r.json()),
+    fetch('data/wordaudio.json').then(r=>r.json()),
+    fetch('data/grammar_bank.json').then(r=>r.json()).catch(()=>[])
+  ]);
+  D=t.days;W=w;A=a;BANK=bank;
+  loadRepractice();
   let i=D.findIndex(x=>x.date===today());cur=i<0?0:i;render();
   memBootstrap();
 }).catch(e=>document.getElementById('list').innerHTML='<div class="empty">加载失败：'+e+'</div>');
+
+// ===== 重练记录：{题id: 下次重练日期}，存后台文件 =====
+function loadRepractice(){
+  if(!canCloud()){try{REP=JSON.parse(localStorage.getItem('engwb_repractice')||'{}')}catch(e){REP={}};return}
+  fetch(GQ_API,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{REP=j||{};render()}).catch(()=>{
+    try{REP=JSON.parse(localStorage.getItem('engwb_repractice')||'{}')}catch(e){REP={}}
+  });
+}
+function saveRepractice(){
+  localStorage.setItem('engwb_repractice',JSON.stringify(REP));
+  if(canCloud())fetch(GQ_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(REP)}).catch(()=>{});
+}
+function markRepractice(qid){
+  REP[String(qid)]=dateAdd(today(),3);saveRepractice();render();
+}
+// 取当天语法题：计划题 + 今天到期的重练题
+function grammarQuestions(t){
+  const ids=(t.qids||[]).slice();
+  Object.keys(REP).forEach(k=>{
+    if(REP[k]&&REP[k]<=today()){
+      const id=Number(k);
+      if(!ids.includes(id))ids.push(id);
+    }
+  });
+  return ids.map(id=>BANK[id-1]).filter(Boolean);
+}
 
 function play(src,btn){
   // 立即反馈：先变色，不等播放结果
@@ -287,9 +344,9 @@ function render(){
 
   d.tasks.forEach((t,i)=>{
     const card=document.createElement('div');
-    const cls=t.type==='grammar'?'g2':(t.type==='words'||t.type==='reading'?'g3':'');
+    const cls=t.type==='grammarquiz'?'gq':(t.type==='grammar'?'g2':(t.type==='words'||t.type==='reading'?'g3':''));
     card.className='task '+cls+(done.includes(i)?' done':'');
-    const kind={audio:'① 听音·跟读',grammar:'② 语法造句',words:'③ 词汇听写',reading:'③ 分级阅读',review:'复习'}[t.type]||'任务';
+    const kind={audio:'① 跟读课文',grammarquiz:'② 语法练习',grammar:'③ 句子仿写',words:'④ 单词听写',reading:'分级阅读',review:'复习'}[t.type]||'任务';
     let body='';
     if(t.type==='audio'){
       body=`<button class="play" data-src="${t.src}">▶ 播放标准音频</button><audio controls preload="none" src="${enc(t.src)}"></audio>
@@ -298,6 +355,23 @@ function render(){
           <div class="rechint">点开始→朗读3句→点停止，然后回听对比</div>
           <audio class="recplayer" controls></audio>
         </div>`;
+    }else if(t.type==='grammarquiz'){
+      const qs=grammarQuestions(t);
+      const repIds=Object.keys(REP).filter(k=>REP[k]&&REP[k]<=today()).map(Number);
+      body=`<div class="gqbar"><button class="gqshow" type="button">🔒 显示答案和详解</button><span class="hint">共 ${qs.length} 题${repIds.length?'（含 '+repIds.length+' 道重练题）':''}，做完再输入密码核对</span></div>
+        <div class="pwbox">
+          <input class="pwin" type="password" placeholder="输入密码" inputmode="numeric">
+          <button class="pwok" type="button">确认</button>
+          <span class="err"></span>
+        </div>
+        <div class="gqlist">`+qs.map(q=>{
+          const isRep=repIds.includes(q.id);
+          const shortSec=q.sec.replace(/（Unit[^）]*）/g,'');
+          return `<div class="gqitem" data-qid="${q.id}">
+            <div class="qline"><span class="qno">${q.id}.</span>${q.q}<span class="sec">${shortSec}</span>${isRep?'<span class="rep">重练</span>':''}<button class="rebtn" type="button" title="点后3天再练">重练</button></div>
+            <div class="detail"><div class="ans">答案：${q.a||'—'}</div><div class="exp">${q.e||''}</div></div>
+          </div>`;
+        }).join('')+`</div>`;
     }else if(t.type==='grammar'){
       body=`<details class="ex"><summary>看答案示例（先自己说）</summary><div class="inner"><ul>${(t.examples||[]).map(x=>'<li>'+x+'</li>').join('')}</ul>${t.point?'<div class="point">要点：'+t.point+'</div>':''}</div></details>`;
     }else if(t.type==='words'){
@@ -345,6 +419,37 @@ function render(){
   L.querySelectorAll('.recbtn').forEach(b=>{
     b.onclick=e=>{e.preventDefault();toggleRec(b)};
     b.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();toggleRec(b)},{passive:false});
+  });
+  // 语法练习：密码显示答案 + 逐题重练
+  L.querySelectorAll('.gqshow').forEach(b=>{
+    b.onclick=e=>{
+      e.preventDefault();
+      const card=b.closest('.task'),box=card.querySelector('.pwbox');
+      box.classList.toggle('show');
+      if(box.classList.contains('show'))box.querySelector('.pwin').focus();
+    };
+  });
+  L.querySelectorAll('.pwok').forEach(b=>{
+    const doOk=()=>{
+      const card=b.closest('.task'),box=card.querySelector('.pwbox'),pw=box.querySelector('.pwin').value.trim();
+      if(pw===GQ_PASSWORD){
+        card.classList.add('showAns');box.classList.remove('show');
+        card.querySelector('.gqshow').textContent='✓ 答案已显示';
+      }else{
+        box.querySelector('.err').textContent='密码不对，再试一次';
+        box.querySelector('.pwin').select();
+      }
+    };
+    b.onclick=e=>{e.preventDefault();doOk()};
+    b.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();doOk()},{passive:false});
+  });
+  L.querySelectorAll('.rebtn').forEach(b=>{
+    const doRep=()=>{
+      const qid=Number(b.closest('.gqitem').dataset.qid);
+      markRepractice(qid);
+    };
+    b.onclick=e=>{e.preventDefault();e.stopPropagation();doRep()};
+    b.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();doRep()},{passive:false});
   });
   // 听写勾叉反馈（点✓记对、点✗记错；同一天可反复改判，以最后一次为准）
   L.querySelectorAll('.fb-yes,.fb-no').forEach(b=>{
