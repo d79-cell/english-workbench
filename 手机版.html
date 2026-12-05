@@ -150,6 +150,9 @@
 let D=[],W={},A={},BANK=[],REP={},cur=0,au=null;
 const GQ_PASSWORD='201530';   // 语法练习答案密码
 const GQ_API='/api/data/repractice.json'; // 重练记录后台文件
+// 答案解锁状态：按日期存，重绘后恢复，避免异步 render 把答案刷掉
+let GQ_UNLOCKED={};
+try{GQ_UNLOCKED=JSON.parse(localStorage.getItem('engwb_gq_unlocked')||'{}')}catch(e){}
 const enc=s=>s.split('/').map(encodeURIComponent).join('/');
 function key(d){return 'engwb_done_'+d}
 function got(d){try{return JSON.parse(localStorage.getItem(key(d))||'[]')}catch(e){return []}}
@@ -345,7 +348,8 @@ function render(){
   d.tasks.forEach((t,i)=>{
     const card=document.createElement('div');
     const cls=t.type==='grammarquiz'?'gq':(t.type==='grammar'?'g2':(t.type==='words'||t.type==='reading'?'g3':''));
-    card.className='task '+cls+(done.includes(i)?' done':'');
+    const unlocked=t.type==='grammarquiz'&&GQ_UNLOCKED[d.date];
+    card.className='task '+cls+(done.includes(i)?' done':'')+(unlocked?' showAns':'');
     const kind={audio:'① 跟读课文',grammarquiz:'② 语法练习',grammar:'③ 句子仿写',words:'④ 单词听写',reading:'分级阅读',review:'复习'}[t.type]||'任务';
     let body='';
     if(t.type==='audio'){
@@ -358,7 +362,7 @@ function render(){
     }else if(t.type==='grammarquiz'){
       const qs=grammarQuestions(t);
       const repIds=Object.keys(REP).filter(k=>REP[k]&&REP[k]<=today()).map(Number);
-      body=`<div class="gqbar"><button class="gqshow" type="button">🔒 显示答案和详解</button><span class="hint">共 ${qs.length} 题${repIds.length?'（含 '+repIds.length+' 道重练题）':''}，做完再输入密码核对</span></div>
+      body=`<div class="gqbar"><button class="gqshow" type="button">${unlocked?'✓ 答案已显示':'🔒 显示答案和详解'}</button><span class="hint">共 ${qs.length} 题${repIds.length?'（含 '+repIds.length+' 道重练题）':''}，做完再输入密码核对</span></div>
         <div class="pwbox">
           <input class="pwin" type="password" placeholder="输入密码" inputmode="numeric">
           <button class="pwok" type="button">确认</button>
@@ -433,6 +437,8 @@ function render(){
     const doOk=()=>{
       const card=b.closest('.task'),box=card.querySelector('.pwbox'),pw=box.querySelector('.pwin').value.trim();
       if(pw===GQ_PASSWORD){
+        GQ_UNLOCKED[D[cur].date]=true;
+        try{localStorage.setItem('engwb_gq_unlocked',JSON.stringify(GQ_UNLOCKED))}catch(e){}
         card.classList.add('showAns');box.classList.remove('show');
         card.querySelector('.gqshow').textContent='✓ 答案已显示';
       }else{
