@@ -36,6 +36,10 @@
   .task{background:var(--card);border-radius:14px;padding:15px;margin-bottom:11px;box-shadow:var(--shadow);border-left:4px solid var(--accent)}
   .task.g2{border-left-color:var(--warm)}.task.g3{border-left-color:var(--blue)}
   .task.done{opacity:.6}
+  .restday{text-align:center;padding:52px 16px;color:var(--ink3)}
+  .restsun{font-size:48px;color:var(--warm);line-height:1}
+  .restt{font-size:17px;color:var(--ink);margin-top:12px;font-weight:600}
+  .rests{font-size:13px;margin-top:8px;line-height:1.7}
   .th{display:flex;align-items:flex-start;gap:10px}
   .num{background:var(--accent);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:1px}
   .task.g2 .num{background:var(--warm)}.task.g3 .num{background:var(--blue)}
@@ -352,12 +356,17 @@ async function toggleRec(btn){
 function render(){
   const d=D[cur];if(!d)return;
   stopRec(); // 换页停录音
-  document.getElementById('d1').textContent=d.date+'　周'+d.week;
+  document.getElementById('d1').textContent=d.date+'　'+d.week;
   document.getElementById('d2').textContent=d.phase+' · '+d.unit;
   const done=got(d.date),n=done.length,tot=d.tasks.length;
   document.getElementById('pn').textContent=n+'/'+tot;
   document.getElementById('arc').style.strokeDashoffset=125.6*(1-n/tot);
   const L=document.getElementById('list');L.innerHTML='';
+
+  if(d.rest||!d.tasks.length){
+    L.innerHTML='<div class="restday"><div class="restsun">☀</div><div class="restt">星期日 · 休息日</div><div class="rests">今天不安排内容，明天继续。好好休息一下吧！</div></div>';
+    return;
+  }
 
   d.tasks.forEach((t,i)=>{
     const card=document.createElement('div');
