@@ -94,6 +94,7 @@
   .gqitem .rebtn{display:inline-block;margin-left:8px;font-size:11px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink2);padding:2px 8px;cursor:pointer;font-family:inherit}
   .gqitem .rebtn:hover{border-color:#7c5cc4;color:#7c5cc4}
   .gqitem .rebtn.set{background:#f3ecff;color:#7c5cc4;border-color:#b9a3e6}
+  .gqitem .rebtn.confirm{background:#fff0d6;color:#b5651d;border-color:#d9a441;font-weight:600}
   #gqtoast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(10px);background:#2c3a3e;color:#fff;font-size:13px;padding:10px 16px;border-radius:22px;z-index:999;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 4px 16px rgba(0,0,0,.18);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
   #gqtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .gqitem .detail{display:none;margin-top:6px;background:#faf8f4;border-left:3px solid #7c5cc4;padding:7px 10px;border-radius:0 6px 6px 0;font-size:12.5px}
@@ -256,6 +257,33 @@ function loadRepractice(){
 function saveRepractice(){
   localStorage.setItem('engwb_repractice',JSON.stringify(REP));
   if(canCloud())fetch(GQ_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(REP)}).catch(()=>{});
+}
+// 重练按钮：二次确认 + 防重复点击（防误触）
+let repConfirm=null,repConfirmTimer=null,repLastTap=0;
+function rebtnLabel(qid){
+  const repDate=REP[String(qid)]||'';
+  return repDate?('✓ '+repDate.slice(5).replace('-','/')+'重练'):'重练';
+}
+function resetRebtn(b){
+  if(!b||!b.isConnected)return;
+  b.textContent=rebtnLabel(Number(b.closest('.gqitem').dataset.qid));
+  b.classList.remove('confirm');
+}
+function tapRepractice(b){
+  const now=Date.now();
+  if(now-repLastTap<150)return; // 防 touchend+click 双触发
+  repLastTap=now;
+  const qid=Number(b.closest('.gqitem').dataset.qid);
+  if(repConfirm===qid){
+    clearTimeout(repConfirmTimer);repConfirm=null;
+    markRepractice(qid);
+  }else{
+    // 先把上一个待确认的按钮恢复
+    document.querySelectorAll('.rebtn.confirm').forEach(x=>resetRebtn(x));
+    repConfirm=qid;b.textContent='再点一次确认';b.classList.add('confirm');
+    toast('再点一次「确认」按钮才会设置重练');
+    repConfirmTimer=setTimeout(()=>{repConfirm=null;resetRebtn(b)},4000);
+  }
 }
 function markRepractice(qid){
   const k=String(qid);
@@ -475,12 +503,8 @@ function render(){
     b.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();doOk()},{passive:false});
   });
   L.querySelectorAll('.rebtn').forEach(b=>{
-    const doRep=()=>{
-      const qid=Number(b.closest('.gqitem').dataset.qid);
-      markRepractice(qid);
-    };
-    b.onclick=e=>{e.preventDefault();e.stopPropagation();doRep()};
-    b.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();doRep()},{passive:false});
+    b.onclick=e=>{e.preventDefault();e.stopPropagation();tapRepractice(b)};
+    b.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();tapRepractice(b)},{passive:false});
   });
   // 听写勾叉反馈（点✓记对、点✗记错；同一天可反复改判，以最后一次为准）
   L.querySelectorAll('.fb-yes,.fb-no').forEach(b=>{
