@@ -96,6 +96,7 @@
   .gqitem .rebtn.set{background:#1a8a5a;border-color:#1a8a5a;color:#fff;box-shadow:0 1px 3px rgba(26,138,90,.25)}
   .gqitem .rebtn.set:hover{background:#127047;border-color:#127047}
   .gqitem .rebtn.confirm{background:#e8811b;border-color:#e8811b;color:#fff;font-weight:700;box-shadow:0 1px 5px rgba(232,129,27,.4)}
+  .gqitem .rebtn.confirm.cancel{background:#c0392b;border-color:#c0392b;box-shadow:0 1px 5px rgba(192,57,43,.4)}
   #gqtoast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(10px);background:#2c3a3e;color:#fff;font-size:13px;padding:10px 16px;border-radius:22px;z-index:999;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 4px 16px rgba(0,0,0,.18);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
   #gqtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .gqitem .detail{display:none;margin-top:6px;background:#faf8f4;border-left:3px solid #7c5cc4;padding:7px 10px;border-radius:0 6px 6px 0;font-size:12.5px}
@@ -268,7 +269,7 @@ function rebtnLabel(qid){
 function resetRebtn(b){
   if(!b||!b.isConnected)return;
   b.textContent=rebtnLabel(Number(b.closest('.gqitem').dataset.qid));
-  b.classList.remove('confirm');
+  b.classList.remove('confirm','cancel');
 }
 function tapRepractice(b){
   const now=Date.now();
@@ -281,8 +282,12 @@ function tapRepractice(b){
   }else{
     // 先把上一个待确认的按钮恢复
     document.querySelectorAll('.rebtn.confirm').forEach(x=>resetRebtn(x));
-    repConfirm=qid;b.textContent='再点一次确认';b.classList.add('confirm');
-    toast('再点一次「确认」按钮才会设置重练');
+    const isSet=!!REP[String(qid)];
+    repConfirm=qid;
+    b.textContent=isSet?'再点一次取消':'再点一次确认';
+    b.classList.add('confirm');
+    if(isSet)b.classList.add('cancel');else b.classList.remove('cancel');
+    toast(isSet?'再点一次「取消」按钮才会取消重练':'再点一次「确认」按钮才会设置重练');
     repConfirmTimer=setTimeout(()=>{repConfirm=null;resetRebtn(b)},4000);
   }
 }
