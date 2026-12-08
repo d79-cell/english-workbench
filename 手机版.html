@@ -87,11 +87,13 @@
   .gqbar .hint{font-size:11.5px;color:var(--ink3)}
   .gqitem{border-bottom:1px solid var(--line);padding:9px 0}
   .gqitem:last-child{border-bottom:0}
-  .gqitem .qline{font-size:13.5px;line-height:1.6}
+  .gqitem .qline{font-size:13.5px;line-height:1.6;display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px 0}
+  .gqitem .qtext{flex:1;min-width:0}
+  .gqitem .qtail{display:flex;align-items:center;gap:5px;margin-left:auto;flex-shrink:0;padding-left:8px}
   .gqitem .qno{display:inline-block;min-width:24px;color:#7c5cc4;font-weight:600}
   .gqitem .sec{font-size:10px;color:var(--ink3);background:#f0f3f1;border-radius:4px;padding:1px 5px;margin-left:5px}
   .gqitem .rep{font-size:10px;color:#b07a1e;background:#fff0d6;border-radius:4px;padding:1px 5px;margin-left:5px}
-  .gqitem .rebtn{display:inline-block;margin-left:8px;font-size:11px;border:1px solid #7c5cc4;border-radius:6px;background:#7c5cc4;color:#fff;padding:3px 10px;cursor:pointer;font-family:inherit;font-weight:600;box-shadow:0 1px 3px rgba(124,92,196,.25)}
+  .gqitem .rebtn{display:inline-block;font-size:11px;border:1px solid #7c5cc4;border-radius:6px;background:#7c5cc4;color:#fff;padding:3px 10px;cursor:pointer;font-family:inherit;font-weight:600;box-shadow:0 1px 3px rgba(124,92,196,.25)}
   .gqitem .rebtn:hover{background:#6848b0;border-color:#6848b0}
   .gqitem .rebtn.set{background:#1a8a5a;border-color:#1a8a5a;color:#fff;box-shadow:0 1px 3px rgba(26,138,90,.25)}
   .gqitem .rebtn.set:hover{background:#127047;border-color:#127047}
@@ -431,7 +433,7 @@ function render(){
           const repDate=REP[String(q.id)]||'';
           const reLabel=repDate?('✓ '+repDate.slice(5).replace('-','/')+'重练'):'重练';
           return `<div class="gqitem" data-qid="${q.id}">
-            <div class="qline"><span class="qno">${q.id}.</span>${q.q}<span class="sec">${shortSec}</span>${isRep?'<span class="rep">重练</span>':''}<button class="rebtn ${repDate?'set':''}" type="button" title="${repDate?'已设为 '+repDate+' 重练，点可取消':'点后3天再练'}">${reLabel}</button></div>
+            <div class="qline"><span class="qtext"><span class="qno">${q.id}.</span>${q.q}<span class="sec">${shortSec}</span></span><span class="qtail">${isRep?'<span class="rep">重练</span>':''}<button class="rebtn ${repDate?'set':''}" type="button" title="${repDate?'已设为 '+repDate+' 重练，点可取消':'点后3天再练'}">${reLabel}</button></span></div>
             <div class="detail"><div class="ans">答案：${q.a||'—'}</div><div class="exp">${q.e||''}</div></div>
           </div>`;
         }).join('')+`</div>`;
