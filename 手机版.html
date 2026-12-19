@@ -84,6 +84,7 @@
   .gqbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
   .gqbar button{border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:8px;padding:7px 12px;font-size:13px;font-family:inherit;cursor:pointer}
   .gqbar button.open{background:var(--accent);color:#fff}
+  .gqbar button.gqshow.opened{background:#c0392b;border-color:#c0392b;color:#fff}
   .gqbar .hint{font-size:11.5px;color:var(--ink3)}
   .gqitem{border-bottom:1px solid var(--line);padding:9px 0}
   .gqitem:last-child{border-bottom:0}
@@ -421,7 +422,7 @@ function render(){
     }else if(t.type==='grammarquiz'){
       const qs=grammarQuestions(t);
       const repIds=Object.keys(REP).filter(k=>REP[k]&&REP[k]<=today()).map(Number);
-      body=`<div class="gqbar"><button class="gqshow" type="button">${unlocked?'✓ 答案已显示':'🔒 显示答案和详解'}</button><span class="hint">共 ${qs.length} 题${repIds.length?'（含 '+repIds.length+' 道重练题）':''}，做完再输入密码核对</span></div>
+      body=`<div class="gqbar"><button class="gqshow ${unlocked?'opened':''}" type="button">${unlocked?'✕ 关闭答案':'🔒 显示答案和详解'}</button><span class="hint">共 ${qs.length} 题${repIds.length?'（含 '+repIds.length+' 道重练题）':''}，做完再输入密码核对</span></div>
         <div class="pwbox">
           <input class="pwin" type="password" placeholder="输入密码" inputmode="numeric">
           <button class="pwok" type="button">确认</button>
@@ -487,12 +488,26 @@ function render(){
   });
   // 语法练习：密码显示答案 + 逐题重练
   L.querySelectorAll('.gqshow').forEach(b=>{
-    b.onclick=e=>{
-      e.preventDefault();
-      const card=b.closest('.task'),box=card.querySelector('.pwbox');
-      box.classList.toggle('show');
-      if(box.classList.contains('show'))box.querySelector('.pwin').focus();
+    const doShow=()=>{
+      const card=b.closest('.task');
+      // 已解锁：点一下关闭答案
+      if(card.classList.contains('showAns')){
+        delete GQ_UNLOCKED[D[cur].date];
+        try{localStorage.setItem('engwb_gq_unlocked',JSON.stringify(GQ_UNLOCKED))}catch(e){}
+        card.classList.remove('showAns');
+        b.textContent='🔒 显示答案和详解';b.classList.remove('opened');
+        toast('答案已关闭');
+        return;
+      }
+      // 未解锁：弹密码框
+      const box=card.querySelector('.pwbox');
+      box.classList.add('show');
+      box.querySelector('.pwin').value='';
+      box.querySelector('.err').textContent='';
+      box.querySelector('.pwin').focus();
     };
+    b.onclick=e=>{e.preventDefault();doShow()};
+    b.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();doShow()},{passive:false});
   });
   L.querySelectorAll('.pwok').forEach(b=>{
     const doOk=()=>{
@@ -501,7 +516,8 @@ function render(){
         GQ_UNLOCKED[D[cur].date]=true;
         try{localStorage.setItem('engwb_gq_unlocked',JSON.stringify(GQ_UNLOCKED))}catch(e){}
         card.classList.add('showAns');box.classList.remove('show');
-        card.querySelector('.gqshow').textContent='✓ 答案已显示';
+        card.querySelector('.gqshow').textContent='✕ 关闭答案';
+        card.querySelector('.gqshow').classList.add('opened');
       }else{
         box.querySelector('.err').textContent='密码不对，再试一次';
         box.querySelector('.pwin').select();
