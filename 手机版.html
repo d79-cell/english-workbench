@@ -209,7 +209,7 @@ function memMark(w,v){
   if(firstToday){e.seen=(e.seen||0)+1;}
   // 改判：先撤销当天旧判定的影响
   if(!firstToday&&e.mark&&e.mark!==v){
-    if(e.mark==='ok')e.lv=Math.max(0,(e.lv||0)-1);
+    if(e.mark==='ok'){e.lv=Math.max(0,(e.lv||0)-1);e.ok=Math.max(0,(e.ok||0)-1);}
     else e.no=Math.max(0,(e.no||0)-1);
   }
   e.markDay=t;e.mark=v;e.last=t;
@@ -219,23 +219,47 @@ function memMark(w,v){
   e.word=w; // 记住原型拼写，供到期复习词显示
   m[k]=e;memSave(m);return e;
 }
-// 今日听写词表：计划词 + 到期复习词（错词优先），去重
-function dueWords(plan,t){
-  const m=memAll(),tod=today(),out=[];
-  const seen=new Set();
-  plan.forEach(w=>{out.push({w,due:false});seen.add(memKey(w))});
-  // 到期复习词：next<=今天 且不在计划词里
-  Object.keys(m).forEach(k=>{
-    const e=m[k];if(e.next&&e.next<=tod&&!seen.has(k)){
-      const real=(t.words||[]).find(x=>memKey(x)===k)||e.word||k;
-      out.push({w:real,due:true});seen.add(k);
-    }
-  });
-  // 排序：错词(no>0)最前 → 到期复习 → 计划新词
+// 听写规则：每日最多15个；累计答对>=6且从没错的词“毕业”，退出常规听写
+const DAILY_WORD_MAX=15, GRADUATE_OK=6;
+function isGraduated(e){return !!(e&&(e.ok||0)>=GRADUATE_OK&&(e.no||0)===0)}
+function graduatedWords(){
+  const m=memAll();return Object.keys(m).filter(k=>isGraduated(m[k])).map(k=>({w:m[k].word||k,e:m[k]}));
+}
+// 今日听写词表：计划词 + 到期词（上限15，错词优先，超出顺延）；期末总复习显示所有毕业词
+function dueWords(plan,t,finalReview){
+  const m=memAll(),tod=today(),out=[],seen=new Set();
   const score=x=>{
     const e=m[memKey(x.w)]||{};
     return (e.no||0)*10+(x.due?5:0)+((e.lv===0&&e.seen)?3:0);
   };
+  if(finalReview){
+    // 期末总复习：全部毕业词 + 到期词，不设上限
+    Object.keys(m).forEach(k=>{
+      const e=m[k];
+      if(isGraduated(e)||(e.next&&e.next<=tod)){
+        out.push({w:e.word||k,due:true,grad:isGraduated(e)});seen.add(k);
+      }
+    });
+    out.sort((a,b)=>score(b)-score(a));
+    return out;
+  }
+  // 平时：计划词中剔除已毕业词
+  plan.forEach(w=>{
+    const k=memKey(w);
+    if(isGraduated(m[k]))return;
+    out.push({w,due:false});seen.add(k);
+  });
+  // 到期且未毕业的词，按错词优先排序，补足到上限（其余不动next，次日自然顺延）
+  const due=[];
+  Object.keys(m).forEach(k=>{
+    const e=m[k];
+    if(isGraduated(e))return;
+    if(e.next&&e.next<=tod&&!seen.has(k)){
+      due.push({w:e.word||k,due:true});seen.add(k);
+    }
+  });
+  due.sort((a,b)=>score(b)-score(a));
+  out.push(...due.slice(0,Math.max(0,DAILY_WORD_MAX-out.length)));
   out.sort((a,b)=>score(b)-score(a));
   return out;
 }
@@ -445,7 +469,7 @@ function render(){
       let wa=A[d.unit]||[];
       const allWa=Object.values(A).flat();
       if(!wa.length||d.unit.includes('-')||d.unit.includes('全'))wa=allWa;
-      const list=dueWords(t.words||[],t);
+      const list=dueWords(t.words||[],t,!!t.finalReview);
       body='<div class="words">'+list.map(o=>{
         const w=o.w;
         let hit=wa.find(x=>x.word.toLowerCase()===w.toLowerCase());
@@ -454,10 +478,10 @@ function render(){
         const e=memGet(w);
         const due=e&&e.next&&e.next<=today();
         const wrongTag=e&&e.no>0?`<span class="tag">错${e.no}次</span>`:'';
-        const dueTag=due?`<span class="tag">${e.lv===0?'错词重听':'该复习'}</span>`:'';
+        const dueTag=o.grad?'<span class="tag">期末复习</span>':(due?`<span class="tag">${e.lv===0?'错词重听':'该复习'}</span>`:'');
         const marked=e&&e.markDay===today()?e.mark:'';
         return `<div class="word ${due?'due':''}" data-word="${w}"><button class="sp" data-src="${hit&&hit.file?hit.file:''}" ${src?'':'disabled'}>▶</button><span class="txt"><span class="w">${w}</span><span class="c">${hit?hit.cn:''}</span>${wrongTag}${dueTag}</span><span class="fb"><button class="fb-yes ${marked==='ok'?'yes':''}" title="听写对了">✓</button><button class="fb-no ${marked==='no'?'no':''}" title="听写错了">✗</button></span>${src?`<audio preload="none" src="${src}"></audio>`:''}</div>`;
-      }).join('')+'</div><div class="memhint">点 ✓ 对 / ✗ 错，系统按遗忘曲线安排下次听写</div>';
+      }).join('')+'</div><div class="memhint">'+(t.finalReview?'期末总复习：已毕业词集中复现，点 ✗ 会重新回到常规听写':'点 ✓ 对 / ✗ 错 · 每日最多15个 · 连对6次且无错词即毕业')+'</div>';
     }else if(t.type==='reading'){
       body='';
     }else{
